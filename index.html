@@ -1067,5 +1067,18 @@ for(let i=6;i<=10;i++){
 search610.addEventListener("input",e=>render610(e.target.value));
 render610();
 </script>
+  <script>
+const lessonButtons610 = document.querySelectorAll("#lesson-menu button");
+
+lessonButtons610.forEach((button, index) => {
+  if (index >= 5 && index <= 9) {
+    button.onclick = () => {
+      document.getElementById("vocab610").scrollIntoView({
+        behavior: "smooth"
+      });
+    };
+  }
+});
+  </script>
 </body>
 </html>
