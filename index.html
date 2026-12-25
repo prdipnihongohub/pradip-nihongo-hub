@@ -190,66 +190,62 @@ for (let i = 1; i <= 50; i++) {
   |
 <section id="lesson1-full" style="padding:20px;margin:20px auto;max-width:900px;background:#f4f7ff;border-radius:14px;">
 <h2>📘 Minna no Nihongo - Lesson 1</h2>
-<p>Japanese Vocabulary with Romaji and Nepali Meaning</p>
+<p>Japanese Vocabulary with Kanji, English and Nepali Meaning</p>
 
-<input id="lesson1-search" type="text" placeholder="Search Japanese / Romaji / Nepali..." style="width:100%;padding:13px;margin:15px 0;border:1px solid #aaa;border-radius:8px;">
-
+<input id="lesson1-search" type="text" placeholder="Search Japanese / English / Nepali..." style="width:100%;padding:13px;margin:15px 0;border:1px solid #aaa;border-radius:8px;">
 <div id="lesson1-content"></div>
 </section>
 
 <script>
 const lesson1Data = [
-["わたし","Watashi","म","Vocabulary"],
-["あなた","Anata","तपाईं, तिमी","Vocabulary"],
-["あのひと","Ano hito","त्यो व्यक्ति, ऊ","Vocabulary"],
-["あのかた","Ano kata","त्यो व्यक्ति (आदरपूर्वक)","Vocabulary"],
-["～さん","San","श्री / श्रीमती / जी","Vocabulary"],
-["～ちゃん","Chan","बालबालिकाको नामपछि लगाइने सम्बोधन","Vocabulary"],
-["～じん","Jin","～ देशको नागरिक","Vocabulary"],
-["せんせい","Sensei","शिक्षक / शिक्षिका","Vocabulary"],
-["きょうし","Kyoushi","प्रशिक्षक / शिक्षक","Vocabulary"],
-["がくせい","Gakusei","विद्यार्थी","Vocabulary"],
-["かいしゃいん","Kaishain","कम्पनी कर्मचारी","Vocabulary"],
-["しゃいん","Shain","कुनै कम्पनीको कर्मचारी","Vocabulary"],
-["ぎんこういん","Ginkouin","बैंक कर्मचारी","Vocabulary"],
-["いしゃ","Isha","चिकित्सक / डाक्टर","Vocabulary"],
-["けんきゅうしゃ","Kenkyuusha","अनुसन्धानकर्ता","Vocabulary"],
-["だいがく","Daigaku","विश्वविद्यालय","Vocabulary"],
-["びょういん","Byouin","अस्पताल","Vocabulary"],
-["だれ","Dare","को?","Vocabulary"],
-["どなた","Donata","को? (आदरपूर्वक)","Vocabulary"],
-["～さい","～sai","～ वर्ष उमेर","Vocabulary"],
-["なんさい","Nansai","कति वर्षको?","Vocabulary"],
-["おいくつ","Oikutsu","कति वर्षको? (आदरपूर्वक)","Vocabulary"],
-["はい","Hai","हुन्छ / हो","Vocabulary"],
-["いいえ","Iie","होइन","Vocabulary"],
-
-["はじめまして","Hajimemashite","पहिलो भेटमा गरिने अभिवादन","Greetings"],
-["～から きました","～kara kimashita","～ बाट आएको हुँ","Greetings"],
-["どうぞ よろしく","Douzo yoroshiku","भेटेर खुसी लाग्यो / राम्रो सम्बन्धको अपेक्षा","Greetings"],
-["よろしく おねがいします","Yoroshiku onegaishimasu","कृपया राम्रो सम्बन्ध राखिदिनुहोला","Greetings"],
-["しつれいですが","Shitsurei desu ga","माफ गर्नुहोला, तर...","Greetings"],
-["おなまえは？","Onamae wa?","तपाईंको शुभ नाम के हो?","Greetings"],
-["こちらは ～さんです","Kochira wa ～san desu","उहाँ ～ जी हुनुहुन्छ","Greetings"],
-
-["アメリカ","Amerika","अमेरिका","Countries"],
-["イギリス","Igirisu","बेलायत","Countries"],
-["インド","Indo","भारत","Countries"],
-["インドネシア","Indoneshia","इन्डोनेसिया","Countries"],
-["かんこく","Kankoku","दक्षिण कोरिया","Countries"],
-["タイ","Tai","थाइल्याण्ड","Countries"],
-["ちゅうごく","Chuugoku","चीन","Countries"],
-["ドイツ","Doitsu","जर्मनी","Countries"],
-["にほん","Nihon","जापान","Countries"],
-["ブラジル","Burajiru","ब्राजिल","Countries"],
-
-["IMC","Aimu Shii","काल्पनिक कम्पनीको नाम","Names"],
-["パワーでんき","Pawaa Denki","काल्पनिक कम्पनीको नाम","Names"],
-["ブラジルエアー","Burajiru Eaa","काल्पनिक कम्पनीको नाम","Names"],
-["AKC","Eekee Shii","काल्पनिक संस्थाको नाम","Names"],
-["こうべびょういん","Koube Byouin","काल्पनिक अस्पतालको नाम","Names"],
-["さくらだいがく","Sakura Daigaku","काल्पनिक विश्वविद्यालयको नाम","Names"],
-["ふじだいがく","Fuji Daigaku","काल्पनिक विश्वविद्यालयको नाम","Names"]
+["わたし（私）", "I", "म", "Vocabulary"],
+["あなた", "You", "तपाईं", "Vocabulary"],
+["あのひと（あの人）", "That person", "त्यो व्यक्ति", "Vocabulary"],
+["あのかた（あの方）", "That person (polite)", "उहाँ", "Vocabulary"],
+["〜さん", "Mr. / Ms.", "श्री / श्रीमती", "Vocabulary"],
+["〜ちゃん", "Child name suffix", "सानो बच्चाको नाम पछाडि लगाउने शब्द", "Vocabulary"],
+["〜くん", "Boy name suffix", "केटाको नाम पछाडि लगाउने शब्द", "Vocabulary"],
+["せんせい（先生）", "Teacher", "शिक्षक", "Vocabulary"],
+["きょうし（教師）", "Teacher", "शिक्षक", "Vocabulary"],
+["がくせい（学生）", "Student", "विद्यार्थी", "Vocabulary"],
+["かいしゃいん（会社員）", "Company employee", "कम्पनी कर्मचारी", "Vocabulary"],
+["しゃいん（社員）", "Company employee", "कम्पनीको कर्मचारी", "Vocabulary"],
+["ぎんこういん（銀行員）", "Bank employee", "बैंक कर्मचारी", "Vocabulary"],
+["いしゃ（医者）", "Doctor", "डाक्टर", "Vocabulary"],
+["けんきゅうしゃ（研究者）", "Researcher", "अनुसन्धानकर्ता", "Vocabulary"],
+["だいがく（大学）", "University", "विश्वविद्यालय", "Vocabulary"],
+["びょういん（病院）", "Hospital", "अस्पताल", "Vocabulary"],
+["だれ（誰）", "Who", "को", "Vocabulary"],
+["どなた", "Who (polite)", "को (आदरार्थी)", "Vocabulary"],
+["〜さい（〜歳）", "Years old", "वर्ष उमेर", "Vocabulary"],
+["なんさい（何歳）", "How old", "कति वर्षको", "Vocabulary"],
+["おいくつ", "How old (polite)", "कति वर्षको (आदरार्थी)", "Vocabulary"],
+["はい", "Yes", "हो", "Vocabulary"],
+["いいえ", "No", "होइन", "Vocabulary"],
+["はじめまして", "How do you do?", "पहिलो भेटमा भनिने अभिवादन", "Greetings"],
+["〜から きました", "I am from ~", "म ~ बाट आएको हुँ", "Greetings"],
+["どうぞ よろしく", "Nice to meet you", "तपाईंसँग परिचित भएर खुसी लाग्यो", "Greetings"],
+["よろしく おねがいします", "Please treat me favorably", "कृपया राम्रो सम्बन्ध राखिदिनुहोला", "Greetings"],
+["しつれいですが", "Excuse me, but", "माफ गर्नुहोस्, तर", "Greetings"],
+["おなまえは？", "What is your name?", "तपाईंको नाम के हो?", "Greetings"],
+["こちらは 〜さんです", "This is Mr. / Ms. ~", "उहाँ ~ हुनुहुन्छ", "Greetings"],
+["アメリカ", "America", "अमेरिका", "Countries"],
+["イギリス", "United Kingdom", "बेलायत", "Countries"],
+["インド", "India", "भारत", "Countries"],
+["インドネシア", "Indonesia", "इन्डोनेसिया", "Countries"],
+["かんこく（韓国）", "South Korea", "दक्षिण कोरिया", "Countries"],
+["タイ", "Thailand", "थाइल्यान्ड", "Countries"],
+["ちゅうごく（中国）", "China", "चीन", "Countries"],
+["ドイツ", "Germany", "जर्मनी", "Countries"],
+["にほん（日本）", "Japan", "जापान", "Countries"],
+["ブラジル", "Brazil", "ब्राजिल", "Countries"],
+["IMC", "IMC", "आईएमसी कम्पनी", "Names"],
+["パワーでんき", "Power Denki", "पावर डेन्की कम्पनी", "Names"],
+["ブラジルエアー", "Brazil Air", "ब्राजिल एयर", "Names"],
+["AKC", "AKC", "एकेसी कम्पनी", "Names"],
+["こうべびょういん（神戸病院）", "Kobe Hospital", "कोबे अस्पताल", "Names"],
+["さくらだいがく（桜大学）", "Sakura University", "साकुरा विश्वविद्यालय", "Names"],
+["ふじだいがく（富士大学）", "Fuji University", "फुजी विश्वविद्यालय", "Names"]
 ];
 
 const lesson1Content = document.getElementById("lesson1-content");
@@ -283,13 +279,13 @@ function showLesson1(filter = "") {
       japanese.textContent = item[0];
       japanese.style.color = "#243b80";
 
-      const romaji = document.createElement("p");
-      romaji.textContent = "Romaji: " + item[1];
+      const english = document.createElement("p");
+english.textContent = "English: " + item[1];
 
-      const nepali = document.createElement("p");
-      nepali.textContent = "नेपाली अर्थ: " + item[2];
+const nepali = document.createElement("p");
+nepali.textContent = "नेपाली अर्थ: " + item[2];
 
-      card.append(japanese, romaji, nepali);
+card.append(japanese, english, nepali);
       lesson1Content.appendChild(card);
     });
   });
