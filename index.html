@@ -160,6 +160,28 @@ document.getElementById("wordSearch").addEventListener("input", function() {
     <p>नेपाली अर्थ: माफ गर्नुहोस्</p>
   </div>
 </section>
+  |
+<section id="all-lessons" style="padding:20px; margin:20px; background:#f4f7ff; border-radius:12px;">
+  <h2>📚 Minna no Nihongo Vocabulary</h2>
+  <p>Choose your lesson (1–50)</p>
+
+  <div id="lesson-menu" style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px;">
+  </div>
+</section>
+
+<script>
+const menu = document.getElementById("lesson-menu");
+
+for (let i = 1; i <= 50; i++) {
+  const btn = document.createElement("button");
+  btn.textContent = "Lesson " + i;
+  btn.style.cssText = "padding:12px 4px; border:0; border-radius:8px; background:#243b80; color:white;";
+  btn.onclick = function() {
+    alert("Lesson " + i + " vocabulary is coming soon!");
+  };
+  menu.appendChild(btn);
+}
+</script>
   
 </body>
 </html>
