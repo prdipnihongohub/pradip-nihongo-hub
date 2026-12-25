@@ -1376,6 +1376,19 @@ function renderLesson1620(){
 }
 
 showLesson1620(16);
+  document.querySelectorAll('#lesson-menu button').forEach(button => {
+  const number = parseInt(button.textContent.match(/\d+/)?.[0]);
+
+  if (number >= 16 && number <= 20) {
+    button.onclick = function() {
+      showLesson1620(number);
+      document.getElementById('vocab1620').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    };
+  }
+});
   </script>
 </body>
 </html>
