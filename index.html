@@ -2084,9 +2084,48 @@ function checkAnswer(answer){
   answered=true;
 
   const q=currentQuestions[currentIndex];
-  const buttons=document.querySelectorAll("#n5-options button");
+/* Dashboard */
 
-  buttons.forEach(btn=>{
+function showQuestion(){
+  answered=false;
+
+  const q=currentQuestions[currentIndex];
+
+  document.getElementById("n5-question-progress").textContent=
+    "प्रश्न "+(currentIndex+1)+" / "+currentQuestions.length;
+
+  document.getElementById("n5-question-word").textContent=q.q;
+  document.getElementById("n5-feedback").textContent="";
+  document.getElementById("n5-next").style.display="none";
+
+  const wrong=[...new Set(
+    currentQuestions
+      .map(x=>x.a)
+      .filter(x=>x && x!==q.a)
+  )];
+
+  const options=[q.a,...wrong.sort(()=>Math.random()-0.5).slice(0,3)]
+    .sort(()=>Math.random()-0.5);
+
+  const area=document.getElementById("n5-options");
+  area.innerHTML="";
+
+  options.forEach(option=>{
+    const btn=document.createElement("button");
+    btn.textContent=option;
+    btn.style.cssText="padding:15px 7px;border:1px solid #9aa9c7;border-radius:9px;background:white;font-size:16px;";
+    btn.onclick=()=>checkAnswer(option);
+    area.appendChild(btn);
+  });
+}
+
+function checkAnswer(answer){
+  if(answered)return;
+  answered=true;
+
+  const q=currentQuestions[currentIndex];
+
+  document.querySelectorAll("#n5-options button").forEach(btn=>{
     btn.disabled=true;
 
     if(btn.textContent===q.a){
@@ -2113,7 +2152,7 @@ function checkAnswer(answer){
     currentIndex===currentQuestions.length-1
       ? "नतिजा हेर्नुहोस्"
       : "अर्को प्रश्न";
-  }
+}
 function nextQuestion(){
   currentIndex++;
 
