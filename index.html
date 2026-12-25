@@ -1108,6 +1108,276 @@ document.querySelectorAll("#lesson-menu button").forEach((button,index)=>{
  }
 });
  </script>
-  
+  |<style>
+#vocab1620{
+  max-width:950px;
+  margin:25px auto;
+  padding:20px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 3px 12px #ddd;
+}
+#vocab1620 h2{text-align:center;color:#243b80}
+.lesson1620-tabs{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin:18px 0;
+}
+.lesson1620-tabs button{
+  padding:12px 5px;
+  border:0;
+  border-radius:8px;
+  background:#e7edff;
+  color:#243b80;
+  font-weight:bold;
+}
+.lesson1620-tabs button.active{
+  background:#243b80;
+  color:white;
+}
+#search1620{
+  width:100%;
+  padding:13px;
+  border:1px solid #bbb;
+  border-radius:8px;
+  margin-bottom:15px;
+  font-size:16px;
+}
+.word1620{
+  padding:13px;
+  margin:9px 0;
+  background:#f3f6ff;
+  border-left:4px solid #405ac0;
+  border-radius:7px;
+  line-height:1.8;
+}
+.word1620 .jp{
+  font-size:19px;
+  font-weight:bold;
+}
+.word1620 .en{color:#333}
+.word1620 .np{color:#087443}
+</style>
+
+<section id="vocab1620">
+  <h2>Minna no Nihongo Lesson 16–20</h2>
+
+  <div class="lesson1620-tabs">
+    <button onclick="showLesson1620(16)">Lesson 16</button>
+    <button onclick="showLesson1620(17)">Lesson 17</button>
+    <button onclick="showLesson1620(18)">Lesson 18</button>
+    <button onclick="showLesson1620(19)">Lesson 19</button>
+    <button onclick="showLesson1620(20)">Lesson 20</button>
+  </div>
+
+  <input id="search1620" type="text"
+    placeholder="Search Japanese / English / Nepali..."
+    oninput="renderLesson1620()">
+
+  <div id="words1620"></div>
+</section>
+
+<script>
+const lesson1620Data = {
+16: [
+["のります（乗ります）","ride, get on","चढ्नु (रेल आदि)"],
+["おります（降ります）","get off","झर्नु (रेलबाट)"],
+["のりかえます（乗り換えます）","change trains","रेल परिवर्तन गर्नु"],
+["あびます（浴びます）","take a shower","नुहाउनु"],
+["いれます（入れます）","put in","हाल्नु"],
+["だします（出します）","take out","निकाल्नु"],
+["はいります（入ります）","enter","भित्र पस्नु"],
+["でます（出ます）","leave, go out","बाहिर निस्कनु"],
+["やめます","quit","छोड्नु"],
+["おします（押します）","push","थिच्नु"],
+["わかい（若い）","young","जवान"],
+["ながい（長い）","long","लामो"],
+["みじかい（短い）","short","छोटो"],
+["あかるい（明るい）","bright","उज्यालो"],
+["くらい（暗い）","dark","अँध्यारो"],
+["せがたかい（背が高い）","tall","अग्लो"],
+["あたまがいい（頭がいい）","clever","बुद्धिमान"],
+["からだ（体）","body","शरीर"],
+["あたま（頭）","head","टाउको"],
+["かみ（髪）","hair","कपाल"],
+["かお（顔）","face","अनुहार"],
+["め（目）","eye","आँखा"],
+["みみ（耳）","ear","कान"],
+["くち（口）","mouth","मुख"],
+["は（歯）","tooth","दाँत"],
+["おなか","stomach","पेट"],
+["あし（足）","leg, foot","खुट्टा"],
+["サービス","service","सेवा"],
+["ジョギング","jogging","बिस्तारै दौडिने व्यायाम"],
+["シャワー","shower","शावर"],
+["みどり（緑）","green","हरियो"],
+["おてら（お寺）","temple","मन्दिर"],
+["じんじゃ（神社）","Shinto shrine","जापानी मन्दिर"],
+["りゅうがくせい（留学生）","international student","विदेशी विद्यार्थी"],
+["いちばん","the most","सबैभन्दा"],
+["どうやって","how","कसरी"],
+["どの～","which","कुन"],
+["どれ","which one","कुन चाहिँ"],
+["すごい","amazing","अचम्मको"],
+["ほんとうですか（本当ですか）","Really?","साँच्चै हो?"],
+["でも","but","तर"],
+["にほんばし（日本橋）","Nihonbashi","निहोनबाशी"],
+["だいがくまえ（大学前）","in front of university","विश्वविद्यालय अगाडि"]
+],
+
+17: [
+["おぼえます（覚えます）","memorize","याद गर्नु"],
+["わすれます（忘れます）","forget","बिर्सनु"],
+["なくします","lose","हराउनु"],
+["だします（出します）","submit","बुझाउनु"],
+["はらいます（払います）","pay","तिर्नु"],
+["かえします（返します）","return","फिर्ता गर्नु"],
+["でかけます（出かけます）","go out","बाहिर जानु"],
+["ぬぎます（脱ぎます）","take off","खोल्नु"],
+["もっていきます（持って行きます）","take along","लिएर जानु"],
+["もってきます（持って来ます）","bring","लिएर आउनु"],
+["しんぱいします（心配します）","worry","चिन्ता गर्नु"],
+["ざんぎょうします（残業します）","work overtime","थप समय काम गर्नु"],
+["しゅっちょうします（出張します）","go on a business trip","व्यापारिक यात्रामा जानु"],
+["のみます（飲みます）","take medicine","औषधि खानु"],
+["はいります（入ります）","take a bath","नुहाउन पस्नु"],
+["たいせつ（大切）","important","महत्त्वपूर्ण"],
+["だいじょうぶ（大丈夫）","all right","ठीक छ"],
+["あぶない（危ない）","dangerous","खतरनाक"],
+["もんだい（問題）","problem","समस्या"],
+["こたえ（答え）","answer","उत्तर"],
+["きんえん（禁煙）","no smoking","धूम्रपान निषेध"],
+["ほけんしょう（保険証）","health insurance card","स्वास्थ्य बीमा कार्ड"],
+["かぜ","cold","रुघा"],
+["ねつ（熱）","fever","ज्वरो"],
+["びょうき（病気）","illness","रोग"],
+["くすり（薬）","medicine","औषधि"],
+["おふろ","bath","नुहाउने ठाउँ"],
+["うわぎ（上着）","jacket","माथिल्लो लुगा"],
+["したぎ（下着）","underwear","भित्री लुगा"],
+["せんせい（先生）","doctor, teacher","शिक्षक / डाक्टर"],
+["2、3にち（2、3日）","two or three days","दुई तीन दिन"],
+["2、3～","two or three","दुई तीन"],
+["～までに","by (deadline)","सम्ममा"],
+["ですから","therefore","त्यसैले"],
+["おだいじに（お大事に）","Get well soon","छिट्टै निको हुनुहोस्"]
+],
+
+18: [
+["できます","can do","सक्नु"],
+["あらいます（洗います）","wash","धुनु"],
+["ひきます（弾きます）","play a musical instrument","बाजा बजाउनु"],
+["うたいます（歌います）","sing","गाउनु"],
+["あつめます（集めます）","collect","सङ्कलन गर्नु"],
+["すてます（捨てます）","throw away","फाल्नु"],
+["かえます（換えます）","exchange","साट्नु"],
+["うんてんします（運転します）","drive","गाडी चलाउनु"],
+["よやくします（予約します）","reserve","बुक गर्नु"],
+["けんがくします（見学します）","visit for study","अध्ययनका लागि अवलोकन गर्नु"],
+["ピアノ","piano","पियानो"],
+["～メートル","meter","मिटर"],
+["こくさい～（国際～）","international","अन्तर्राष्ट्रिय"],
+["げんきん（現金）","cash","नगद"],
+["しゅみ（趣味）","hobby","रुचि"],
+["にっき（日記）","diary","दैनिकी"],
+["おいのり（お祈り）","prayer","प्रार्थना"],
+["かちょう（課長）","section chief","शाखा प्रमुख"],
+["ぶちょう（部長）","department manager","विभाग प्रमुख"],
+["しゃちょう（社長）","company president","कम्पनी अध्यक्ष"],
+["どうぶつ（動物）","animal","जनावर"],
+["インターネット","internet","इन्टरनेट"]
+],
+
+19: [
+["のぼります（登ります）","climb","चढ्नु"],
+["とまります（泊まります）","stay overnight","रात बिताउनु"],
+["そうじします（掃除します）","clean","सफा गर्नु"],
+["せんたくします（洗濯します）","do laundry","लुगा धुनु"],
+["れんしゅうします（練習します）","practice","अभ्यास गर्नु"],
+["なります","become","बन्नु"],
+["ねむい（眠い）","sleepy","निद्रा लागेको"],
+["つよい（強い）","strong","बलियो"],
+["よわい（弱い）","weak","कमजोर"],
+["ちょうしがいい（調子がいい）","feel well","सन्चो हुनु"],
+["ちょうしがわるい（調子が悪い）","feel unwell","सन्चो नहुनु"],
+["ちょうし（調子）","condition","अवस्था"],
+["ゴルフ","golf","गल्फ"],
+["すもう（相撲）","sumo wrestling","सुमो कुस्ती"],
+["パチンコ","pachinko","पाचिन्को"],
+["おちゃ（お茶）","tea","चिया"],
+["ひ（日）","day","दिन"],
+["いちど（一度）","once","एक पटक"],
+["いちども（一度も）","not even once","एक पटक पनि"],
+["だんだん","gradually","बिस्तारै"],
+["もうすぐ","soon","चाँडै"],
+["おかげさまで","thanks to you","तपाईंको कृपाले"],
+["かんぱい（乾杯）","cheers","चियर्स"],
+["じつは（実は）","actually","वास्तवमा"],
+["ダイエット","diet","खानपान नियन्त्रण"],
+["なんかいも（何回も）","many times","धेरै पटक"],
+["しかし","however","तर"],
+["むりをします（無理をします）","overdo it","आफूलाई बढी दबाब दिनु"],
+["あきはばら（秋葉原）","Akihabara","अकिहाबारा"]
+],
+
+20: [
+["いります（要ります）","need","आवश्यक पर्नु"],
+["しらべます（調べます）","investigate","जाँच गर्नु"],
+["なおします（直します）","repair, correct","मर्मत गर्नु / सच्याउनु"],
+["しゅうりします（修理します）","repair","मर्मत गर्नु"],
+["でんわします（電話します）","telephone","फोन गर्नु"],
+["ぼく","I (male)","म (पुरुष)"],
+["きみ（君）","you","तिमी"],
+["～くん（～君）","Mr. (young male)","पुरुषका लागि सम्बोधन"],
+["うん","yes (casual)","हो"],
+["ううん","no (casual)","होइन"],
+["サラリーマン","office worker","कार्यालय कर्मचारी"],
+["ことば（言葉）","word, language","शब्द / भाषा"],
+["ぶっか（物価）","prices","मूल्य"],
+["きもの（着物）","kimono","जापानी पोसाक"],
+["ビザ","visa","भिसा"],
+["はじめ（初め）","beginning","सुरुवात"],
+["おわり（終わり）","end","अन्त्य"],
+["こっち","this way","यता"],
+["そっち","that way","त्यता"],
+["あっち","that way over there","उता"],
+["どっち","which way","कुनतिर"],
+["このあいだ（この間）","the other day","अस्ति"],
+["みんなで","all together","सबै मिलेर"],
+["～けど","but","तर"],
+["おなかがいっぱいです","I am full","मेरो पेट भरियो"],
+["どうして","why","किन"],
+["ざんねんです（残念です）","That's too bad","दुःख लाग्यो"],
+["かつしかほくさい（葛飾北斎）","Katsushika Hokusai","कत्सुशिका होकुसाइ"]
+]
+};
+
+let currentLesson1620 = 16;
+
+function showLesson1620(n){
+  currentLesson1620 = n;
+  document.querySelectorAll('.lesson1620-tabs button')
+    .forEach((b,i)=>b.classList.toggle('active',i+16===n));
+  document.getElementById('search1620').value='';
+  renderLesson1620();
+}
+
+function renderLesson1620(){
+  const q = document.getElementById('search1620').value.toLowerCase();
+  const words = lesson1620Data[currentLesson1620] || [];
+  document.getElementById('words1620').innerHTML =
+    words.filter(w=>w.join(' ').toLowerCase().includes(q))
+    .map(w=>`
+      <div class="word1620">
+        <div class="jp">${w[0]}</div>
+        <div class="en">English: ${w[1]}</div>
+        <div class="np">नेपाली अर्थ: ${w[2]}</div>
+      </div>
+    `).join('');
+}
+
+showLesson1620(16);
+  </script>
 </body>
 </html>
