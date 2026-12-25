@@ -2,30 +2,70 @@
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pradip Nihongo Hub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pradip Nihongo Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f6fc;color:#172554}
+header{background:#172554;color:white;text-align:center;padding:25px 12px}
+header h1{font-size:25px;margin-bottom:8px}
+header p{color:#bfdbfe;font-size:13px}
+nav{background:#1e3a8a;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;font-size:13px}
+.hero{margin:18px;padding:30px 18px;background:linear-gradient(135deg,#172554,#2563eb);color:white;border-radius:18px;text-align:center}
+.hero h2{font-size:25px;margin-bottom:12px}
+.hero p{font-size:14px;line-height:1.7;margin-bottom:18px}
+.hero a{display:inline-block;background:white;color:#1e3a8a;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:bold}
+.section{padding:20px}
+.section h2{font-size:21px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:white;padding:20px 10px;border-radius:15px;text-align:center;box-shadow:0 3px 12px #00000010}
+.card .emoji{font-size:32px}
+.card h3{font-size:15px;margin:10px 0}
+.card p{font-size:12px;color:#64748b;line-height:1.5}
+.about{background:white;padding:20px;border-radius:15px;line-height:1.7}
+footer{background:#172554;color:white;text-align:center;padding:25px 10px;margin-top:25px;font-size:13px;line-height:2}
+</style>
 </head>
 <body>
-
-  <h1>🎌 Pradip Nihongo Hub</h1>
-
-  <h2>Welcome to Japanese Learning!</h2>
-
-  <p>Learn Japanese Easily with Nepali Meaning.</p>
-
-  <h3>Our Learning Features</h3>
-
-  <ul>
-    <li>Japanese Vocabulary</li>
-    <li>Random Vocabulary Quiz</li>
-    <li>N5 / N4 Kanji</li>
-    <li>Japanese Grammar</li>
-    <li>Listening Practice</li>
-    <li>Irodori Lessons</li>
-    <li>JFT-Basic Mock Test</li>
-    <li>Student Progress</li>
-  </ul>
-
+<header>
+<h1>🎌 Pradip Nihongo Hub</h1>
+<p>Learn Japanese Easily with Nepali Meaning</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#lessons">Lessons</a>
+<a href="#about">About</a>
+</nav>
+<section class="hero" id="home">
+<h2>日本語を楽しく学ぼう!</h2>
+<p>Welcome to Pradip Nihongo Hub.<br>Learn Japanese from Beginner to JFT-Basic with Nepali meanings.</p>
+<a href="#lessons">Start Learning →</a>
+</section>
+<section class="section" id="lessons">
+<h2>📚 Our Learning Programs</h2>
+<div class="cards">
+<div class="card"><div class="emoji">📚</div><h3>Vocabulary</h3><p>Japanese Words with Nepali Meaning</p></div>
+<div class="card"><div class="emoji">🎯</div><h3>Random Quiz</h3><p>Test Your Vocabulary Knowledge</p></div>
+<div class="card"><div class="emoji">🈶</div><h3>N5 / N4 Kanji</h3><p>Learn Japanese Kanji Easily</p></div>
+<div class="card"><div class="emoji">📖</div><h3>Grammar</h3><p>Japanese Grammar with Nepali Meaning</p></div>
+<div class="card"><div class="emoji">🎧</div><h3>Listening</h3><p>Improve Your Japanese Listening</p></div>
+<div class="card"><div class="emoji">📕</div><h3>Irodori Lessons</h3><p>Study Japanese with Irodori</p></div>
+<div class="card"><div class="emoji">📝</div><h3>JFT-Basic Test</h3><p>Practice Mock Examination</p></div>
+<div class="card"><div class="emoji">📊</div><h3>Student Progress</h3><p>Track Your Learning Progress</p></div>
+</div>
+</section>
+<section class="section" id="about">
+<h2>🇯🇵 About Us</h2>
+<div class="about">
+Pradip Nihongo Hub is a free Japanese learning platform designed to help Nepali students learn Japanese easily.
+</div>
+</section>
+<footer>
+🎌 Pradip Nihongo Hub<br>
+Learn Japanese, Build Your Future.<br>
+© 2026 All Rights Reserved.
+</footer>
 </body>
 </html>
