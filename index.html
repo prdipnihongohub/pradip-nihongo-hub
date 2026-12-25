@@ -1390,5 +1390,286 @@ showLesson1620(16);
   }
 });
   </script>
+  
+<style>
+#vocab2125{
+  max-width:950px;
+  margin:25px auto;
+  padding:20px;
+  background:#fff;
+  color:#222;
+  border-radius:14px;
+  box-shadow:0 3px 12px #ddd;
+}
+#vocab2125 h2{
+  text-align:center;
+  color:#243b80;
+}
+.lesson2125-tabs{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin:18px 0;
+}
+.lesson2125-tabs button{
+  padding:12px 5px;
+  border:0;
+  border-radius:8px;
+  background:#e7edff;
+  color:#243b80;
+  font-weight:bold;
+}
+.lesson2125-tabs button.active{
+  background:#243b80;
+  color:white;
+}
+#search2125{
+  width:100%;
+  padding:13px;
+  border:1px solid #bbb;
+  border-radius:8px;
+  margin-bottom:15px;
+  font-size:16px;
+}
+.word2125{
+  padding:13px;
+  margin:9px 0;
+  background:#f3f6ff;
+  border-left:4px solid #405ac0;
+  border-radius:7px;
+  line-height:1.8;
+  color:#222;
+}
+@media(max-width:500px){
+  #vocab2125{padding:14px}
+  .lesson2125-tabs button{font-size:12px;padding:10px 2px}
+}
+</style>
+
+<section id="vocab2125">
+  <h2>Minna no Nihongo Lesson 21–25</h2>
+
+  <div class="lesson2125-tabs">
+    <button onclick="showLesson2125(21)">Lesson 21</button>
+    <button onclick="showLesson2125(22)">Lesson 22</button>
+    <button onclick="showLesson2125(23)">Lesson 23</button>
+    <button onclick="showLesson2125(24)">Lesson 24</button>
+    <button onclick="showLesson2125(25)">Lesson 25</button>
+  </div>
+
+  <input id="search2125" type="text"
+    placeholder="Search Japanese / English / Nepali..."
+    oninput="renderLesson2125()">
+
+  <div id="words2125"></div>
+</section>
+
+<script>
+const lesson2125Data = {
+
+21: [
+["おもいます（思います）","think","सोच्नु / जस्तो लाग्नु"],
+["いいます（言います）","say","भन्नु"],
+["かちます（勝ちます）","win","जित्नु"],
+["まけます（負けます）","lose, be beaten","हार्नु"],
+["あります [おまつりが〜]（お祭りが〜）","[a festival] be held, take place","[चाड/महोत्सव] हुनु / लाग्नु"],
+["やくに たちます（役に 立ちます）","be useful","उपयोगी हुनु"],
+["うごきます（動きます）","move, work","चल्नु / सर्नु"],
+["やめます [かいしゃを〜]（会社を〜）","quit or retire from [a company], stop, give up","छोड्नु [कम्पनी/काम]"],
+["きを つけます（気を つけます）","pay attention, take care","ध्यान दिनु / ख्याल गर्नु"],
+["りゅうがくします（留学します）","study abroad","विदेश पढ्न जानु"],
+["むだ[な]","wasteful","फजुल / काम नलाग्ने"],
+["ふべん[な]（不便[な]）","inconvenient","असुविधाजनक"],
+["すごい","awful, great (astonishment/admiration)","एकदम / अद्भुत"],
+["ほんとう","true","साँच्चै / सत्य"],
+["うそ","lie","झुट"],
+["じどうしゃ（自動車）","car, automobile","कार, गाडी"],
+["こうつう（交通）","transport, traffic","परिवहन, यातायात"],
+["ぶっか（物価）","[commodity] prices","भाउ, मूल्य (वस्तु)"],
+["ほうそう（放送）","announcement, broadcast","प्रसारण, उद्घोषण"],
+["ニュース","news","समाचार"],
+["アニメ","anime (Japanese animated film)","एनिमे (जापानी एनिमेसन चलचित्र)"],
+["マンガ","comic book","चित्र पुस्तक / कमिक"],
+["デザイン","design, artwork","नमुना, बनावट"],
+["ゆめ（夢）","dream","सपना"],
+["てんさい（天才）","genius","प्रतिभाशाली"],
+["しあい（試合）","game, match","खेल"],
+["いけん（意見）","opinion","विचार, राय"],
+["はなし（話）","talk, speech, story","कुरा / कहानी"],
+["ちきゅう（地球）","earth","पृथ्वी"],
+["つき（月）","moon","चन्द्रमा"],
+["さいきん（最近）","recently, these days","हालसालै, आजभोलि"],
+["たぶん","probably, perhaps, maybe","सायद"],
+["きっと","surely, definitely","पक्कै, निश्चय"],
+["ほんとうに","really","साँच्चै नै"],
+["そんなに","not so (used with negatives)","त्यति (नकारात्मकमा)"],
+["〜に ついて","about ~, concerning ~","~ को बारेमा"],
+["ひさしぶりですね（久しぶりですね）","it's been a long time [since we last met]","धेरैपछि भेट भयो है"],
+["〜でも のみませんか（飲みませんか）","how about drinking ~ or something?","~ भए पनि पिउनुहुन्न?"],
+["もちろん","of course","अवश्य"],
+["もう かえらないと……（帰らないと……）","I have to get home now...","अब फर्किनै पर्छ..."],
+["アインシュタイン","Albert Einstein","अल्बर्ट आइन्स्टाइन"],
+["ガガーリン","Yuri Gagarin","युरी गागारिन"],
+["ガリレオ","Galileo Galilei","ग्यालिलियो ग्यालिली"],
+["キング牧師","Martin Luther King, Jr.","मार्टिन लुथर किङ जुनियर"],
+["フランクリン","Benjamin Franklin","बेन्जामिन फ्र्याङ्कलिन"],
+["かぐや姫","Princess Kaguya","राजकुमारी कागुया"],
+["天神祭（てんじんまつり）","Tenjin Festival","तेन्जिन महोत्सव"],
+["吉野山（よしのやま）","Mt. Yoshino","योसिनो पहाड"],
+["カンガルー","kangaroo","कंगारु"],
+["キャプテン・クック","Captain James Cook","क्याप्टेन जेम्स कुक"],
+["ヨーネン","a fictitious company","काल्पनिक कम्पनी"]
+],
+
+22: [
+["きます（着ます）","put on (a shirt, etc.)","लगाउनु (लुगा, सर्ट)"],
+["はきます","put on (shoes, trousers, etc.)","लगाउनु (जुत्ता, पाइन्ट)"],
+["かぶります","put on (a hat, etc.)","लगाउनु (टोपी)"],
+["かけます [めがねを〜]（眼鏡を〜）","put on [glasses]","लगाउनु [चस्मा]"],
+["します [ネクタイを〜]","put on [tie]","लगाउनु [टाई]"],
+["うまれます（生まれます）","be born","जन्मिनु"],
+["わたしたち","we","हामीहरू"],
+["コート","coat","कोट"],
+["セーター","sweater","स्विटर"],
+["スーツ","suit","सुट"],
+["ぼうし（帽子）","hat, cap","टोपी"],
+["めがね（眼鏡）","glasses","चस्मा"],
+["ケーキ","cake","केक"],
+["[お]べんとう（[お]弁当）","box lunch","टिफिन / खाजाको बट्टा"],
+["ロボット","robot","रोबोट / यन्त्रमानव"],
+["ユーモア","humor","हाँस्य / रमाइलो गुण"],
+["つごう（都合）","convenience","अनुकूल / समयको अनुकूलता"],
+["よく","often","प्रायः, धेरैजसो"],
+["えーと","well, let me see","अँ... (सोच्दै गर्दा)"],
+["おめでとう [ございます]","congratulations","बधाई छ / शुभकामना"],
+["おさがしですか（お探しですか）","are you looking for ~?","खोज्नुभएको हो?"],
+["では","well then","ल, त्यसो भए"],
+["こちら","this (polite equivalent of これ)","यो / यता (आदरार्थी)"],
+["やちん（家賃）","rent","घर भाडा"],
+["ダイニングキッチン","kitchen with a dining area","भान्सा र खाने कोठा"],
+["わしつ（和室）","Japanese-style room","जापानी शैलीको कोठा"],
+["おしいれ（押し入れ）","Japanese-style closet","जापानी शैलीको दराज"],
+["ふとん（布団）","Japanese-style mattress and quilt","जापानी ओछ्यान / फुतोन"],
+["パリ","Paris","पेरिस"],
+["万里の長城（ばんりのちょうじょう）","the Great Wall of China","चीनको ग्रेट वाल"],
+["みんなの アンケート","title of a fictitious questionnaire","काल्पनिक प्रश्नावलीको नाम"]
+],
+
+23: [
+["ききます [せんせいに〜]（聞きます）","ask [the teacher]","सोध्नु [शिक्षकलाई]"],
+["まわします（回します）","turn","घुमाउनु"],
+["ひきます（引きます）","pull","तान्नु"],
+["かえます（変えます）","change","फेर्नु / परिवर्तन गर्नु"],
+["さわります [ドアに〜]（触ります）","touch [a door]","छुनु [ढोकालाई]"],
+["でます [おつりが〜]（出ます [お釣りが〜]）","[change] come out","[फिर्ता पैसा] निस्कनु"],
+["あるきます（歩きます）","walk","हिँड्नु"],
+["わたります [はしを〜]（渡ります [橋を〜]）","cross [a bridge]","पार गर्नु [पुल]"],
+["まがります [みぎへ〜]（曲がります [右へ〜]）","turn [to the right]","मोड्नु [दायाँतिर]"],
+["さびしい（寂しい）","lonely","एक्लो / न्यास्रो"],
+["[お]ゆ（[お]湯）","hot water","तातो पानी"],
+["おと（音）","sound","आवाज"],
+["サイズ","size","आकार"],
+["こしょう（故障）","breakdown (~します: break down)","बिग्रनु"],
+["みち（道）","road, way","बाटो"],
+["こうさてん（交差点）","crossroads","चौबाटो"],
+["しんごう（信号）","traffic lights","ट्राफिक बत्ती"],
+["かど（角）","corner","कुना"],
+["はし（橋）","bridge","पुल"],
+["ちゅうしゃじょう（駐車場）","car park, parking lot","पार्किङ स्थल"],
+["たてもの（建物）","building","भवन"],
+["なんかいも（何回も）","many times","धेरै पटक"],
+["〜め（〜目）","the -th (indicating order)","~ औँ (क्रम बताउँदा)"],
+["聖徳太子（しょうとくたいし）","Prince Shotoku","राजकुमार सोतोकु"],
+["法隆寺（ほうりゅうじ）","Horyuji Temple","होर्युजी मन्दिर"],
+["元気茶（げんきちゃ）","a fictitious tea","काल्पनिक चिया"],
+["本田駅（ほんだえき）","a fictitious station","काल्पनिक स्टेसन"],
+["図書館前（としょかんまえ）","a fictitious bus stop","काल्पनिक बस बिसौनी"]
+],
+
+24: [
+["くれます","give (me)","दिनु (मलाई)"],
+["なおします（直します）","repair, correct","मर्मत गर्नु / सच्याउनु"],
+["つれて いきます（連れて 行きます）","take (someone)","सँगै लिएर जानु"],
+["つれて きます（連れて 来ます）","bring (someone)","सँगै लिएर आउनु"],
+["おくります [ひとを〜]（送ります [人を〜]）","escort [someone], go with","पुर्‍याउन जानु [मान्छेलाई]"],
+["しょうかいします（紹介します）","introduce","परिचय दिनु / चिनाउनु"],
+["あんないします（案内します）","show around, show the way","घुमाउनु / बाटो देखाउनु"],
+["せつめいします（説明します）","explain","व्याख्या गर्नु"],
+["おじいさん / おじいちゃん","grandfather, old man","हजुरबुबा / वृद्ध पुरुष"],
+["おばあさん / おばあちゃん","grandmother, old woman","हजुरआमा / वृद्ध महिला"],
+["じゅんび（準備）","preparation (~[を] します: prepare)","तयारी गर्नु"],
+["ひっこし（引っ越し）","moving out (~[を] します: move out)","बसाइँ सर्नु / कोठा सर्नु"],
+["[お]かし（[お]菓子）","sweets, snacks","मिठाई / खाजा"],
+["ホームステイ","homestay","होमस्टे"],
+["ぜんぶ（全部）","all","सबै"],
+["じぶんで（自分で）","by oneself","आफैँले"],
+["ほかに","besides","यस बाहेक / अरू"],
+["母の日（ははのひ）","Mother's Day","आमाको मुख हेर्ने दिन"]
+],
+
+25: [
+["かんがえます（考えます）","think, consider","सोच्नु / विचार गर्नु"],
+["つきます（着きます）","arrive","पुग्नु / आइपुग्नु"],
+["とります [としを〜]（取ります [年を〜]）","grow old","उमेर ढल्किनु / बुढो हुनु"],
+["たります（足ります）","be enough, be sufficient","पुग्नु / पर्याप्त हुनु"],
+["いなか（田舎）","countryside, hometown","गाउँ / आफ्नो जन्मथलो"],
+["チャンス","chance","अवसर"],
+["おく（億）","hundred million","दस करोड"],
+["もし [〜たら]","if","यदि [~ भएमा]"],
+["いみ（意味）","meaning","अर्थ"],
+["もしもし","hello (used on the phone)","हेलो (फोनमा मात्र)"],
+["てんきん（転勤）","transfer (~します: be transferred)","सरुवा हुनु"],
+["こと","thing, matter","कुरा / विषय"],
+["ひま（暇）","free time","फुर्सद"],
+["[いろいろ] おせわに なりました（お世話に なりました）","thank you for everything you've done for me","धेरै सहयोग गर्नुभएकोमा धन्यवाद"],
+["がんばります（頑張ります）","do one's best","मेहनत गर्छु / कोसिस गर्छु"],
+["どうぞ おげんきで（お元気で）","please take care of yourself (long separation)","आफ्नो ख्याल राख्नुहोला"],
+["ベトナム","Vietnam","भियतनाम"]
+]
+};
+
+let currentLesson2125 = 21;
+
+function showLesson2125(n){
+  currentLesson2125 = n;
+
+  document.querySelectorAll('.lesson2125-tabs button')
+    .forEach((b,i)=>b.classList.toggle('active',i+21===n));
+
+  document.getElementById('search2125').value='';
+  renderLesson2125();
+}
+
+function renderLesson2125(){
+  const q = document.getElementById('search2125').value.toLowerCase();
+  const words = lesson2125Data[currentLesson2125] || [];
+
+  document.getElementById('words2125').innerHTML =
+    words.filter(w=>w.join(' ').toLowerCase().includes(q))
+    .map(w=>`
+      <div class="word2125">
+        ${w[0]} - ${w[1]} - ${w[2]}
+      </div>
+    `).join('');
+}
+
+showLesson2125(21);
+
+// Connect Lesson 21–25 to the main Lesson menu
+document.querySelectorAll('#lesson-menu button').forEach(button => {
+  const number = parseInt(button.textContent.match(/\d+/)?.[0]);
+
+  if(number >= 21 && number <= 25){
+    button.onclick = function(){
+      showLesson2125(number);
+      document.getElementById('vocab2125').scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+      });
+    };
+  }
+});
+  </script>
+  
 </body>
 </html>
