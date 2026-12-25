@@ -525,6 +525,106 @@ if (lesson3Buttons[2]) {
   };
 }
  </script>
+  |
+<section id="lesson4-full" style="padding:20px;background:#f5f7ff;border-radius:12px;margin:20px 0;">
+  <h2>Lesson 4 – Vocabulary</h2>
+  <input type="text" id="lesson4-search" placeholder="Search Japanese / Romaji / Nepali..." oninput="searchLesson4()" style="width:100%;padding:12px;margin-bottom:15px;box-sizing:border-box;border-radius:8px;border:1px solid #aaa;">
+  <div id="lesson4-words"></div>
+</section>
+
+<script>
+const lesson4Words = [
+["おきます（起きます）","Okimasu","उठ्नु / बिउँझनु"],
+["ねます（寝ます）","Nemasu","सुत्नु"],
+["はたらきます（働きます）","Hatarakimasu","काम गर्नु"],
+["やすみます（休みます）","Yasumimasu","आराम गर्नु / बिदा लिनु"],
+["べんきょうします（勉強します）","Benkyou shimasu","अध्ययन गर्नु"],
+["おわります（終わります）","Owarimasu","सकिनु"],
+["デパート","Depaato","डिपार्टमेन्ट स्टोर"],
+["ぎんこう（銀行）","Ginkou","बैंक"],
+["ゆうびんきょく（郵便局）","Yuubinkyoku","हुलाक कार्यालय"],
+["としょかん（図書館）","Toshokan","पुस्तकालय"],
+["びじゅつかん（美術館）","Bijutsukan","कला संग्रहालय"],
+["いま（今）","Ima","अहिले"],
+["〜じ（〜時）","〜ji","〜 बजे"],
+["〜ふん / 〜ぷん（〜分）","〜fun / 〜pun","〜 मिनेट"],
+["はん（半）","Han","आधा"],
+["なんじ（何時）","Nanji","कति बजे"],
+["なんぷん（何分）","Nanpun","कति मिनेट"],
+["ごぜん（午前）","Gozen","बिहान / पूर्वाह्न"],
+["ごご（午後）","Gogo","दिउँसो / अपराह्न"],
+["あさ（朝）","Asa","बिहान"],
+["ひる（昼）","Hiru","दिउँसो"],
+["ばん / よる（晩・夜）","Ban / Yoru","साँझ / रात"],
+["おととい","Ototoi","अस्ति"],
+["きのう","Kinou","हिजो"],
+["きょう","Kyou","आज"],
+["あした","Ashita","भोलि"],
+["あさって","Asatte","पर्सि"],
+["けさ","Kesa","आज बिहान"],
+["こんばん（今晩）","Konban","आज साँझ"],
+["やすみ（休み）","Yasumi","बिदा / आराम"],
+["ひるやすみ（昼休み）","Hiruyasumi","दिउँसोको विश्राम"],
+["しけん（試験）","Shiken","परीक्षा"],
+["かいぎ（会議）","Kaigi","बैठक"],
+["えいが（映画）","Eiga","चलचित्र"],
+["まいあさ（毎朝）","Maiasa","हरेक बिहान"],
+["まいばん（毎晩）","Maiban","हरेक साँझ"],
+["まいにち（毎日）","Mainichi","हरेक दिन"],
+["げつようび（月曜日）","Getsuyoubi","सोमबार"],
+["かようび（火曜日）","Kayoubi","मंगलबार"],
+["すいようび（水曜日）","Suiyoubi","बुधबार"],
+["もくようび（木曜日）","Mokuyoubi","बिहीबार"],
+["きんようび（金曜日）","Kinyoubi","शुक्रबार"],
+["どようび（土曜日）","Doyoubi","शनिबार"],
+["にちようび（日曜日）","Nichiyoubi","आइतबार"],
+["なんようび（何曜日）","Nanyoubi","कुन बार"],
+["〜から","〜kara","〜 देखि"],
+["〜まで","〜made","〜 सम्म"],
+["〜と〜","〜to〜","〜 र 〜"],
+["たいへんですね（大変ですね）","Taihen desu ne","गाह्रो रहेछ है"],
+["ばんごう（番号）","Bangou","नम्बर"],
+["なんばん（何番）","Nanban","कति नम्बर"],
+["そちら","Sochira","त्यहाँ / तपाईंको ठाउँ"],
+["ニューヨーク","Nyuu Yooku","न्यूयोर्क"],
+["ペキン","Pekin","बेइजिङ"],
+["ロサンゼルス","Rosanzerusu","लस एन्जलस"],
+["ロンドン","Rondon","लन्डन"],
+["あすか","Asuka","आसुका"],
+["アップル銀行","Appuru Ginkou","एप्पल बैंक"],
+["みどり図書館","Midori Toshokan","मिदोरी पुस्तकालय"],
+["やまと美術館","Yamato Bijutsukan","यामातो कला संग्रहालय"]
+];
+
+function showLesson4(words) {
+  const area = document.getElementById("lesson4-words");
+  area.innerHTML = "";
+  words.forEach(word => {
+    area.innerHTML += `
+      <div class="word-card">
+        <h3>${word[0]}</h3>
+        <p>Romaji: ${word[1]}</p>
+        <p>नेपाली अर्थ: ${word[2]}</p>
+      </div>`;
+  });
+}
+
+function searchLesson4() {
+  const q = document.getElementById("lesson4-search").value.toLowerCase();
+  showLesson4(lesson4Words.filter(word =>
+    word.join(" ").toLowerCase().includes(q)
+  ));
+}
+
+showLesson4(lesson4Words);
+
+const lesson4Buttons = document.querySelectorAll("#lesson-menu button");
+if (lesson4Buttons[3]) {
+  lesson4Buttons[3].onclick = () => {
+    document.getElementById("lesson4-full").scrollIntoView({behavior:"smooth"});
+  };
+}
+    </script>
   
 </body>
 </html>
