@@ -625,6 +625,107 @@ if (lesson4Buttons[3]) {
   };
 }
     </script>
-  
+  |
+<section id="lesson5-full" style="padding:20px;background:#f5f7ff;border-radius:12px;margin:20px 0;">
+  <h2>Lesson 5 – Vocabulary</h2>
+  <input type="text" id="lesson5-search" placeholder="Search Japanese / Romaji / Nepali..." oninput="searchLesson5()" style="width:100%;padding:12px;margin-bottom:15px;box-sizing:border-box;border-radius:8px;border:1px solid #aaa;">
+  <div id="lesson5-words"></div>
+</section>
+
+<script>
+const lesson5Words = [
+["いきます（行きます）","Ikimasu","जानु"],
+["きます（来ます）","Kimasu","आउनु"],
+["かえります（帰ります）","Kaerimasu","फर्कनु"],
+["がっこう（学校）","Gakkou","विद्यालय"],
+["スーパー","Suupaa","सुपरमार्केट"],
+["えき（駅）","Eki","रेलवे स्टेशन"],
+["ひこうき（飛行機）","Hikouki","हवाईजहाज"],
+["ふね（船）","Fune","जहाज"],
+["でんしゃ（電車）","Densha","रेल"],
+["ちかてつ（地下鉄）","Chikatetsu","भूमिगत रेल"],
+["しんかんせん（新幹線）","Shinkansen","बुलेट ट्रेन"],
+["バス","Basu","बस"],
+["タクシー","Takushii","ट्याक्सी"],
+["じてんしゃ（自転車）","Jitensha","साइकल"],
+["あるいて（歩いて）","Aruite","हिँडेर"],
+["ひと（人）","Hito","मानिस"],
+["ともだち（友達）","Tomodachi","साथी"],
+["かれ（彼）","Kare","ऊ (पुरुष)"],
+["かのじょ（彼女）","Kanojo","ऊ (महिला)"],
+["かぞく（家族）","Kazoku","परिवार"],
+["ひとりで（一人で）","Hitoride","एक्लै"],
+["せんしゅう（先週）","Senshuu","गत हप्ता"],
+["こんしゅう（今週）","Konshuu","यो हप्ता"],
+["らいしゅう（来週）","Raishuu","आउँदो हप्ता"],
+["せんげつ（先月）","Sengetsu","गत महिना"],
+["こんげつ（今月）","Kongetsu","यो महिना"],
+["らいげつ（来月）","Raigetsu","आउँदो महिना"],
+["きょねん（去年）","Kyonen","गत वर्ष"],
+["ことし","Kotoshi","यो वर्ष"],
+["らいねん（来年）","Rainen","आउँदो वर्ष"],
+["〜ねん（〜年）","〜nen","〜 वर्ष"],
+["なんねん（何年）","Nannen","कुन वर्ष / कति वर्ष"],
+["〜がつ（〜月）","〜gatsu","〜 महिना"],
+["なんがつ（何月）","Nangatsu","कुन महिना"],
+["ついたち（1日）","Tsuitachi","महिनाको १ गते"],
+["ふつか（2日）","Futsuka","महिनाको २ गते"],
+["みっか（3日）","Mikka","महिनाको ३ गते"],
+["よっか（4日）","Yokka","महिनाको ४ गते"],
+["いつか（5日）","Itsuka","महिनाको ५ गते"],
+["むいか（6日）","Muika","महिनाको ६ गते"],
+["なのか（7日）","Nanoka","महिनाको ७ गते"],
+["ようか（8日）","Youka","महिनाको ८ गते"],
+["ここのか（9日）","Kokonoka","महिनाको ९ गते"],
+["とおか（10日）","Tooka","महिनाको १० गते"],
+["じゅうよっか（14日）","Juuyokka","महिनाको १४ गते"],
+["はつか（20日）","Hatsuka","महिनाको २० गते"],
+["にじゅうよっか（24日）","Nijuuyokka","महिनाको २४ गते"],
+["〜にち（〜日）","〜nichi","〜 गते"],
+["なんにち（何日）","Nannichi","कति गते"],
+["いつ","Itsu","कहिले"],
+["たんじょうび（誕生日）","Tanjoubi","जन्मदिन"],
+["そうですね","Sou desu ne","हो नि / त्यस्तै हो"],
+["[どうも]ありがとうございました","[Doumo] arigatou gozaimashita","[धेरै] धन्यवाद"],
+["どういたしまして","Dou itashimashite","स्वागत छ / केही छैन"],
+["〜ばんせん（〜番線）","〜bansen","〜 नम्बर प्लेटफर्म"],
+["つぎの（次の）","Tsugi no","अर्को"],
+["ふつう（普通）","Futsuu","साधारण रेल"],
+["きゅうこう（急行）","Kyuukou","एक्सप्रेस रेल"],
+["とっきゅう（特急）","Tokkyuu","सुपर एक्सप्रेस रेल"],
+["甲子園","Koushien","कोशिएन"],
+["大阪城","Oosakajou","ओसाका क्यासल"]
+];
+
+function showLesson5(words) {
+  const area = document.getElementById("lesson5-words");
+  area.innerHTML = "";
+  words.forEach(word => {
+    area.innerHTML += `
+      <div class="word-card">
+        <h3>${word[0]}</h3>
+        <p>Romaji: ${word[1]}</p>
+        <p>नेपाली अर्थ: ${word[2]}</p>
+      </div>`;
+  });
+}
+
+function searchLesson5() {
+  const q = document.getElementById("lesson5-search").value.toLowerCase();
+  showLesson5(lesson5Words.filter(word =>
+    word.join(" ").toLowerCase().includes(q)
+  ));
+}
+
+showLesson5(lesson5Words);
+
+const lesson5Buttons = document.querySelectorAll("#lesson-menu button");
+if (lesson5Buttons[4]) {
+  lesson5Buttons[4].onclick = () => {
+    document.getElementById("lesson5-full").scrollIntoView({behavior:"smooth"});
+  };
+}
+</script>
+
 </body>
 </html>
