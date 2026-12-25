@@ -2080,64 +2080,6 @@ function checkAnswer(answer){
   document.getElementById("n5-question-progress").textContent=
     "प्रश्न "+(currentIndex+1)+" / "+currentQuestions.length;
 
-  document.getElementById("n5-question-word").textContent=q.q;
-  document.getElementById("n5-feedback").textContent="";
-  document.getElementById("n5-next").style.display="none";
-
-  const wrong=[...new Set(
-    currentQuestions
-      .map(x=>x.a)
-      .filter(x=>x && x!==q.a)
-  )];
-
-  const shuffledWrong=wrong.sort(()=>Math.random()-0.5);
-
-  const options=[q.a,...shuffledWrong.slice(0,3)]
-    .sort(()=>Math.random()-0.5);
-
-  const area=document.getElementById("n5-options");
-  area.innerHTML="";
-
-  options.forEach(option=>{
-    const btn=document.createElement("button");
-    btn.textContent=option;
-    btn.style.cssText="padding:15px 7px;border:1px solid #9aa9c7;border-radius:9px;background:white;font-size:16px;";
-    btn.onclick=()=>checkAnswer(option);
-    area.appendChild(btn);
-  });
-}
-  if(answered)return;
-  answered=true;
-
-  const q=currentQuestions[currentIndex];
-  const buttons=document.querySelectorAll("#n5-options button");
-
-  buttons.forEach(btn=>{
-    btn.disabled=true;
-    if(btn.textContent===q.a){
-      btn.style.background="#c8f2d5";
-      btn.style.borderColor="#16834a";
-    }else if(btn.textContent===answer){
-      btn.style.background="#ffd6d6";
-    }
-  });
-
-  const feedback=document.getElementById("n5-feedback");
-
-  if(answer===q.a){
-    currentScore++;
-    feedback.textContent="✅ सही उत्तर!";
-    feedback.style.color="green";
-  }else{
-    feedback.textContent="❌ गलत उत्तर! सही उत्तर: "+q.a;
-    feedback.style.color="red";
-  }
-
-  document.getElementById("n5-next").style.display="inline-block";
-  document.getElementById("n5-next").textContent=
-    currentIndex===currentQuestions.length-1 ? "नतिजा हेर्नुहोस्":"अर्को प्रश्न";
-}
-
 function nextQuestion(){
   currentIndex++;
 
