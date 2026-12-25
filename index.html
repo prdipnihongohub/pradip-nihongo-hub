@@ -2079,7 +2079,41 @@ function checkAnswer(answer){
 
   document.getElementById("n5-question-progress").textContent=
     "प्रश्न "+(currentIndex+1)+" / "+currentQuestions.length;
+  function checkAnswer(answer){
+  if(answered)return;
+  answered=true;
 
+  const q=currentQuestions[currentIndex];
+  const buttons=document.querySelectorAll("#n5-options button");
+
+  buttons.forEach(btn=>{
+    btn.disabled=true;
+
+    if(btn.textContent===q.a){
+      btn.style.background="#c8f2d5";
+      btn.style.borderColor="#16834a";
+    }else if(btn.textContent===answer){
+      btn.style.background="#ffd6d6";
+    }
+  });
+
+  const feedback=document.getElementById("n5-feedback");
+
+  if(answer===q.a){
+    currentScore++;
+    feedback.textContent="✅ सही उत्तर!";
+    feedback.style.color="green";
+  }else{
+    feedback.textContent="❌ गलत उत्तर! सही उत्तर: "+q.a;
+    feedback.style.color="red";
+  }
+
+  document.getElementById("n5-next").style.display="inline-block";
+  document.getElementById("n5-next").textContent=
+    currentIndex===currentQuestions.length-1
+      ? "नतिजा हेर्नुहोस्"
+      : "अर्को प्रश्न";
+  }
 function nextQuestion(){
   currentIndex++;
 
