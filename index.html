@@ -1370,10 +1370,8 @@ function renderLesson1620(){
     words.filter(w=>w.join(' ').toLowerCase().includes(q))
     .map(w=>`
       <div class="word1620">
-        <div class="jp">${w[0]}</div>
-        <div class="en">English: ${w[1]}</div>
-        <div class="np">नेपाली अर्थ: ${w[2]}</div>
-      </div>
+  ${w[0]} - ${w[1]} - ${w[2]}
+</div>
     `).join('');
 }
 
