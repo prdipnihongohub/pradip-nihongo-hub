@@ -1881,6 +1881,380 @@ function backToQuizLessons() {
   });
 }
       </script>
-  
+  |
+<section id="nihongo-quiz" style="max-width:950px;margin:25px auto;padding:18px;background:#f4f7ff;border-radius:15px;">
+  <h2 style="text-align:center;color:#243b70;">🇯🇵 N5 Quiz & Student Progress</h2>
+  <p style="text-align:center;">आफ्नो जापानी ज्ञान परीक्षण गर्नुहोस्।</p>
+
+  <div id="n5-dashboard" style="background:white;padding:16px;border-radius:12px;margin:15px 0;">
+    <h3>📊 Student Progress</h3>
+    <p id="n5-progress-text">पास भएका Lesson: 0 / 25</p>
+    <div style="height:14px;background:#e5e7eb;border-radius:20px;overflow:hidden;">
+      <div id="n5-progress-bar" style="height:100%;width:0%;background:#16834a;"></div>
+    </div>
+    <p id="n5-final-best" style="margin-top:10px;">Final N5 Best Score: छैन</p>
+    <button onclick="n5ResetProgress()" style="background:#b91c1c;color:white;border:0;padding:9px 13px;border-radius:7px;margin-top:8px;">Progress Reset</button>
+  </div>
+
+  <h3 style="margin:18px 0 10px;">📚 Lesson-wise Quiz</h3>
+  <div id="n5-lesson-buttons" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;"></div>
+
+  <button onclick="n5StartFinal()" style="width:100%;margin:18px 0;background:#16834a;color:white;border:0;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;">
+    🏆 Start Final N5 Test
+  </button>
+
+  <div id="n5-quiz-area" style="display:none;background:white;padding:18px;border-radius:12px;text-align:center;">
+    <h3 id="n5-quiz-title" style="color:#243b70;"></h3>
+    <p id="n5-question-progress" style="margin:12px;font-weight:bold;"></p>
+    <h2 id="n5-question-word" style="font-size:29px;margin:20px 0;color:#243b70;"></h2>
+    <div id="n5-options" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+    <p id="n5-feedback" style="font-weight:bold;margin:18px 0;"></p>
+    <button id="n5-next" onclick="n5Next()" style="display:none;background:#243b70;color:white;border:0;padding:12px 25px;border-radius:8px;">अर्को प्रश्न</button>
+    <div id="n5-result" style="margin:18px;font-size:20px;font-weight:bold;"></div>
+    <button id="n5-retry" onclick="n5Retry()" style="display:none;background:#16834a;color:white;border:0;padding:12px 20px;border-radius:8px;">फेरि परीक्षा</button>
+    <button id="n5-back" onclick="n5Back()" style="display:none;background:#64748b;color:white;border:0;padding:12px 20px;border-radius:8px;margin:8px;">Lesson छान्नुहोस्</button>
+  </div>
+
+  <div id="n5-score-list" style="background:white;padding:16px;border-radius:12px;margin-top:18px;">
+    <h3>📈 Lesson Score Records</h3>
+    <div id="n5-score-records"></div>
+  </div>
+</section>
+
+<script>
+(function(){
+
+const STORAGE_KEY = "pradipN5ProgressV2";
+const PASS_PERCENT = 70;
+
+let currentLesson = 1;
+let currentQuestions = [];
+let currentIndex = 0;
+let currentScore = 0;
+let answered = false;
+let currentMode = "lesson";
+
+function loadProgress(){
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      lessons:{},
+      finalBest:0,
+      finalAttempts:0
+    };
+  } catch(e) {
+    return {lessons:{},finalBest:0,finalAttempts:0};
+  }
+}
+
+let progress = loadProgress();
+
+function saveProgress(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+}
+
+/* Existing website vocabulary data */
+
+function getLessonWords(n){
+  let data=[];
+
+  if(n===1 && typeof lesson1Data!=="undefined"){
+    data=lesson1Data.map(w=>[w[0],w[2]]);
+  }
+  else if(n===2 && typeof lesson2Words!=="undefined"){
+    data=lesson2Words.map(w=>[w[0],w[2]]);
+  }
+  else if(n===3 && typeof lesson3Words!=="undefined"){
+    data=lesson3Words.map(w=>[w[0],w[2]]);
+  }
+  else if(n===4 && typeof lesson4Words!=="undefined"){
+    data=lesson4Words.map(w=>[w[0],w[2]]);
+  }
+  else if(n===5 && typeof lesson5Words!=="undefined"){
+    data=lesson5Words.map(w=>[w[0],w[2]]);
+  }
+  else if(n>=6 && n<=10 && typeof vocabulary610!=="undefined"){
+    data=(vocabulary610[n]||[]).map(w=>[w[0],w[3]]);
+  }
+  else if(n>=11 && n<=15 && typeof words1115!=="undefined"){
+    const lesson=words1115.find(x=>x[0]==="Lesson "+n);
+    data=lesson?lesson[1].map(w=>[w[0],w[2]]):[];
+  }
+  else if(n>=16 && n<=20 && typeof lesson1620Data!=="undefined"){
+    data=(lesson1620Data[n]||[]).map(w=>[w[0],w[2]]);
+  }
+  else if(n>=21 && n<=25 && typeof lesson2125Data!=="undefined"){
+    data=(lesson2125Data[n]||[]).map(w=>[w[0],w[2]]);
+  }
+
+  return data.filter(w=>w[0] && w[1]);
+}
+
+/* Lesson buttons */
+
+const lessonButtons=document.getElementById("n5-lesson-buttons");
+
+for(let i=1;i<=25;i++){
+  const btn=document.createElement("button");
+  btn.textContent="Lesson "+i;
+  btn.style.cssText="padding:12px 3px;border:0;border-radius:8px;background:#243b70;color:white;font-weight:bold;";
+  btn.onclick=()=>startLesson(i);
+  lessonButtons.appendChild(btn);
+}
+
+/* Dashboard */
+
+function updateDashboard(){
+  let passed=0;
+
+  for(let i=1;i<=25;i++){
+    if(progress.lessons[i] && progress.lessons[i].passed) passed++;
+  }
+
+  document.getElementById("n5-progress-text").textContent=
+    "पास भएका Lesson: "+passed+" / 25";
+
+  document.getElementById("n5-progress-bar").style.width=
+    (passed/25*100)+"%";
+
+  document.getElementById("n5-final-best").textContent=
+    "Final N5 Best Score: "+
+    (progress.finalAttempts ? progress.finalBest+"%" : "अहिलेसम्म परीक्षा दिएको छैन");
+
+  const records=document.getElementById("n5-score-records");
+  records.innerHTML="";
+
+  for(let i=1;i<=25;i++){
+    const item=progress.lessons[i];
+    const row=document.createElement("p");
+    row.style.cssText="padding:8px;border-bottom:1px solid #eee;";
+
+    if(item){
+      row.textContent="Lesson "+i+" : "+item.best+"% — "+(item.passed?"✅ Pass":"❌ Fail");
+    }else{
+      row.textContent="Lesson "+i+" : अभ्यास गर्न बाँकी";
+    }
+
+    records.appendChild(row);
+  }
+
+  document.querySelectorAll("#n5-lesson-buttons button").forEach((btn,index)=>{
+    const item=progress.lessons[index+1];
+    btn.style.background=item && item.passed ? "#16834a" : "#243b70";
+  });
+}
+
+/* Start lesson quiz */
+
+function startLesson(n){
+  const words=getLessonWords(n);
+
+  if(words.length===0){
+    alert("Lesson "+n+" को Vocabulary डेटा भेटिएन।");
+    return;
+  }
+
+  currentLesson=n;
+  currentMode="lesson";
+  currentQuestions=words.map(w=>({q:w[0],a:w[1]}));
+  startQuiz("Lesson "+n+" Quiz");
+}
+
+/* Final N5 test */
+
+function startFinal(){
+  let all=[];
+
+  for(let i=1;i<=25;i++){
+    const words=getLessonWords(i);
+    words.forEach(w=>all.push({q:w[0],a:w[1]}));
+  }
+
+  if(all.length===0){
+    alert("Vocabulary डेटा भेटिएन।");
+    return;
+  }
+
+  currentMode="final";
+  currentQuestions=all.sort(()=>Math.random()-0.5);
+  startQuiz("🏆 Final N5 Test");
+}
+
+/* Quiz engine */
+
+function startQuiz(title){
+  currentIndex=0;
+  currentScore=0;
+  answered=false;
+
+  document.getElementById("n5-quiz-area").style.display="block";
+  document.getElementById("n5-quiz-title").textContent=title;
+  document.getElementById("n5-result").textContent="";
+  document.getElementById("n5-retry").style.display="none";
+  document.getElementById("n5-back").style.display="none";
+
+  showQuestion();
+
+  document.getElementById("n5-quiz-area").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+function showQuestion(){
+  answered=false;
+
+  const q=currentQuestions[currentIndex];
+
+  document.getElementById("n5-question-progress").textContent=
+    "प्रश्न "+(currentIndex+1)+" / "+currentQuestions.length;
+
+  document.getElementById("n5-question-word").textContent=q.q;
+  document.getElementById("n5-feedback").textContent="";
+  document.getElementById("n5-next").style.display="none";
+
+  const wrong=currentQuestions
+    .map(x=>x.a)
+    .filter(x=>x!==q.a);
+
+  const options=[...new Set([q.a,...wrong])]
+    .sort(()=>Math.random()-0.5)
+    .slice(0,4);
+
+  const area=document.getElementById("n5-options");
+  area.innerHTML="";
+
+  options.forEach(option=>{
+    const btn=document.createElement("button");
+    btn.textContent=option;
+    btn.style.cssText="padding:15px 7px;border:1px solid #9aa9c7;border-radius:9px;background:white;font-size:16px;";
+    btn.onclick=()=>checkAnswer(option);
+    area.appendChild(btn);
+  });
+}
+
+function checkAnswer(answer){
+  if(answered)return;
+  answered=true;
+
+  const q=currentQuestions[currentIndex];
+  const buttons=document.querySelectorAll("#n5-options button");
+
+  buttons.forEach(btn=>{
+    btn.disabled=true;
+    if(btn.textContent===q.a){
+      btn.style.background="#c8f2d5";
+      btn.style.borderColor="#16834a";
+    }else if(btn.textContent===answer){
+      btn.style.background="#ffd6d6";
+    }
+  });
+
+  const feedback=document.getElementById("n5-feedback");
+
+  if(answer===q.a){
+    currentScore++;
+    feedback.textContent="✅ सही उत्तर!";
+    feedback.style.color="green";
+  }else{
+    feedback.textContent="❌ गलत उत्तर! सही उत्तर: "+q.a;
+    feedback.style.color="red";
+  }
+
+  document.getElementById("n5-next").style.display="inline-block";
+  document.getElementById("n5-next").textContent=
+    currentIndex===currentQuestions.length-1 ? "नतिजा हेर्नुहोस्":"अर्को प्रश्न";
+}
+
+function nextQuestion(){
+  currentIndex++;
+
+  if(currentIndex<currentQuestions.length){
+    showQuestion();
+  }else{
+    finishQuiz();
+  }
+}
+
+function finishQuiz(){
+  const percent=Math.round(currentScore/currentQuestions.length*100);
+  const passed=percent>=PASS_PERCENT;
+
+  document.getElementById("n5-question-word").textContent="🎉 परीक्षा समाप्त!";
+  document.getElementById("n5-options").innerHTML="";
+  document.getElementById("n5-feedback").textContent="";
+  document.getElementById("n5-question-progress").textContent="तपाईंको नतिजा";
+  document.getElementById("n5-next").style.display="none";
+
+  let result="प्राप्ताङ्क: "+currentScore+" / "+currentQuestions.length+
+    " ("+percent+"%)";
+
+  if(passed){
+    result+="\n\n✅ PASS — बधाई छ!";
+  }else{
+    result+="\n\n❌ FAIL — फेरि अभ्यास गर्नुहोस्।";
+  }
+
+  document.getElementById("n5-result").textContent=result;
+  document.getElementById("n5-result").style.whiteSpace="pre-line";
+
+  if(currentMode==="lesson"){
+    const old=progress.lessons[currentLesson] || {
+      best:0,
+      passed:false,
+      attempts:0
+    };
+
+    old.best=Math.max(old.best,percent);
+    old.passed=old.passed || passed;
+    old.attempts++;
+
+    progress.lessons[currentLesson]=old;
+  }else{
+    progress.finalAttempts++;
+    progress.finalBest=Math.max(progress.finalBest,percent);
+  }
+
+  saveProgress();
+  updateDashboard();
+
+  document.getElementById("n5-retry").style.display="inline-block";
+  document.getElementById("n5-back").style.display="inline-block";
+}
+
+function retryQuiz(){
+  if(currentMode==="lesson"){
+    startLesson(currentLesson);
+  }else{
+    startFinal();
+  }
+}
+
+function backToLessons(){
+  document.getElementById("n5-quiz-area").style.display="none";
+  document.getElementById("n5-lesson-buttons").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function resetProgress(){
+  if(!confirm("के सबै Quiz Score र Progress हटाउने?"))return;
+
+  progress={lessons:{},finalBest:0,finalAttempts:0};
+  saveProgress();
+  updateDashboard();
+  alert("Progress Reset भयो।");
+}
+
+window.n5StartFinal=startFinal;
+window.n5Next=nextQuestion;
+window.n5Retry=retryQuiz;
+window.n5Back=backToLessons;
+window.n5ResetProgress=resetProgress;
+
+updateDashboard();
+
+})();
+</script>
+
 </body>
 </html>
