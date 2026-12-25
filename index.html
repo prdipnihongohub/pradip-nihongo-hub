@@ -307,6 +307,134 @@ if (lesson1Button) {
   };
 }
 </script>
-  
+  |<section id="lesson2-full">
+  <h2>Lesson 2 – Vocabulary</h2>
+  <input
+    type="text"
+    id="lesson2-search"
+    placeholder="Search Japanese / Romaji / Nepali..."
+    oninput="searchLesson2()"
+  >
+
+  <div id="lesson2-words"></div>
+</section>
+
+<style>
+#lesson2-full {
+  padding: 20px;
+  background: #f5f7ff;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+#lesson2-full h2 {
+  color: #243b80;
+  margin-bottom: 15px;
+}
+#lesson2-search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.word-card {
+  background: white;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 9px;
+  box-shadow: 0 2px 5px #ddd;
+}
+.word-card h3 {
+  color: #174ea6;
+  margin-bottom: 5px;
+}
+</style>
+
+<script>
+const lesson2Words = [
+["これ","Kore","यो"],
+["それ","Sore","त्यो"],
+["あれ","Are","उ त्यो"],
+["この〜","Kono","यो ..."],
+["その〜","Sono","त्यो ..."],
+["あの〜","Ano","उ त्यो ..."],
+["ほん（本）","Hon","पुस्तक"],
+["じしょ（辞書）","Jisho","शब्दकोश"],
+["ざっし（雑誌）","Zasshi","पत्रिका"],
+["しんぶん（新聞）","Shinbun","समाचारपत्र"],
+["ノート","Nooto","कापी"],
+["てちょう（手帳）","Techou","पकेट डायरी"],
+["めいし（名刺）","Meishi","भिजिटिङ कार्ड"],
+["カード","Kaado","कार्ड"],
+["えんぴつ（鉛筆）","Enpitsu","पेन्सिल"],
+["ボールペン","Boorupen","बलपेन"],
+["シャープペンシル","Shaapu penshiru","मेन्सिल"],
+["かぎ","Kagi","चाबी"],
+["とけい（時計）","Tokei","घडी"],
+["かさ（傘）","Kasa","छाता"],
+["かばん","Kaban","झोला"],
+["CD","Shii Dii","सीडी"],
+["テレビ","Terebi","टेलिभिजन"],
+["ラジオ","Rajio","रेडियो"],
+["カメラ","Kamera","क्यामेरा"],
+["コンピューター","Konpyuutaa","कम्प्युटर"],
+["くるま（車）","Kuruma","गाडी"],
+["つくえ（机）","Tsukue","डेस्क"],
+["いす","Isu","कुर्सी"],
+["チョコレート","Chokoreeto","चकलेट"],
+["コーヒー","Koohii","कफी"],
+["[お]みやげ（[お]土産）","[O]miyage","कोसेली"],
+["えいご（英語）","Eigo","अङ्ग्रेजी भाषा"],
+["にほんご（日本語）","Nihongo","जापानी भाषा"],
+["〜ご（〜語）","〜go","〜 भाषा"],
+["なん（何）","Nan","के"],
+["そう","Sou","त्यस्तै / हो"],
+["あのう","Anou","सुन्नुहोस्"],
+["えっ","E","ए!"],
+["どうぞ","Douzo","लिनुहोस्"],
+["[どうも]ありがとう[ございます]","[Doumo] arigatou [gozaimasu]","[धेरै] धन्यवाद"],
+["そうですか","Sou desu ka","हो र?"],
+["ちがいます（違います）","Chigaimasu","होइन / फरक छ"],
+["あ","A","अँ"],
+["これからおせわになります（お世話になります）","Kore kara osewa ni narimasu","अबदेखि तपाईंको सहयोगको अपेक्षा गर्दछु"],
+["こちらこそ[どうぞ]よろしく","Kochira koso [douzo] yoroshiku","म पनि तपाईंको सहयोगको अपेक्षा गर्दछु"],
+["[おねがいします]（[お願いします]）","[Onegaishimasu]","[कृपया]"]
+];
+
+function showLesson2(words) {
+  const area = document.getElementById("lesson2-words");
+  area.innerHTML = "";
+
+  words.forEach(word => {
+    area.innerHTML += `
+      <div class="word-card">
+        <h3>${word[0]}</h3>
+        <p>Romaji: ${word[1]}</p>
+        <p>नेपाली अर्थ: ${word[2]}</p>
+      </div>
+    `;
+  });
+}
+
+function searchLesson2() {
+  const q = document.getElementById("lesson2-search").value.toLowerCase();
+  const filtered = lesson2Words.filter(word =>
+    word.join(" ").toLowerCase().includes(q)
+  );
+  showLesson2(filtered);
+}
+
+showLesson2(lesson2Words);
+
+const lessonButtons = document.querySelectorAll("#lesson-menu button");
+if (lessonButtons[1]) {
+  lessonButtons[1].onclick = () => {
+    document.getElementById("lesson2-full").scrollIntoView({
+      behavior: "smooth"
+    });
+  };
+}
+</script>
 </body>
 </html>
