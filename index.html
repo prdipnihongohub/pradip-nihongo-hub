@@ -182,6 +182,131 @@ for (let i = 1; i <= 50; i++) {
   menu.appendChild(btn);
 }
 </script>
+  |
+<section id="lesson1-full" style="padding:20px;margin:20px auto;max-width:900px;background:#f4f7ff;border-radius:14px;">
+<h2>📘 Minna no Nihongo - Lesson 1</h2>
+<p>Japanese Vocabulary with Romaji and Nepali Meaning</p>
+
+<input id="lesson1-search" type="text" placeholder="Search Japanese / Romaji / Nepali..." style="width:100%;padding:13px;margin:15px 0;border:1px solid #aaa;border-radius:8px;">
+
+<div id="lesson1-content"></div>
+</section>
+
+<script>
+const lesson1Data = [
+["わたし","Watashi","म","Vocabulary"],
+["あなた","Anata","तपाईं, तिमी","Vocabulary"],
+["あのひと","Ano hito","त्यो व्यक्ति, ऊ","Vocabulary"],
+["あのかた","Ano kata","त्यो व्यक्ति (आदरपूर्वक)","Vocabulary"],
+["～さん","San","श्री / श्रीमती / जी","Vocabulary"],
+["～ちゃん","Chan","बालबालिकाको नामपछि लगाइने सम्बोधन","Vocabulary"],
+["～じん","Jin","～ देशको नागरिक","Vocabulary"],
+["せんせい","Sensei","शिक्षक / शिक्षिका","Vocabulary"],
+["きょうし","Kyoushi","प्रशिक्षक / शिक्षक","Vocabulary"],
+["がくせい","Gakusei","विद्यार्थी","Vocabulary"],
+["かいしゃいん","Kaishain","कम्पनी कर्मचारी","Vocabulary"],
+["しゃいん","Shain","कुनै कम्पनीको कर्मचारी","Vocabulary"],
+["ぎんこういん","Ginkouin","बैंक कर्मचारी","Vocabulary"],
+["いしゃ","Isha","चिकित्सक / डाक्टर","Vocabulary"],
+["けんきゅうしゃ","Kenkyuusha","अनुसन्धानकर्ता","Vocabulary"],
+["だいがく","Daigaku","विश्वविद्यालय","Vocabulary"],
+["びょういん","Byouin","अस्पताल","Vocabulary"],
+["だれ","Dare","को?","Vocabulary"],
+["どなた","Donata","को? (आदरपूर्वक)","Vocabulary"],
+["～さい","～sai","～ वर्ष उमेर","Vocabulary"],
+["なんさい","Nansai","कति वर्षको?","Vocabulary"],
+["おいくつ","Oikutsu","कति वर्षको? (आदरपूर्वक)","Vocabulary"],
+["はい","Hai","हुन्छ / हो","Vocabulary"],
+["いいえ","Iie","होइन","Vocabulary"],
+
+["はじめまして","Hajimemashite","पहिलो भेटमा गरिने अभिवादन","Greetings"],
+["～から きました","～kara kimashita","～ बाट आएको हुँ","Greetings"],
+["どうぞ よろしく","Douzo yoroshiku","भेटेर खुसी लाग्यो / राम्रो सम्बन्धको अपेक्षा","Greetings"],
+["よろしく おねがいします","Yoroshiku onegaishimasu","कृपया राम्रो सम्बन्ध राखिदिनुहोला","Greetings"],
+["しつれいですが","Shitsurei desu ga","माफ गर्नुहोला, तर...","Greetings"],
+["おなまえは？","Onamae wa?","तपाईंको शुभ नाम के हो?","Greetings"],
+["こちらは ～さんです","Kochira wa ～san desu","उहाँ ～ जी हुनुहुन्छ","Greetings"],
+
+["アメリカ","Amerika","अमेरिका","Countries"],
+["イギリス","Igirisu","बेलायत","Countries"],
+["インド","Indo","भारत","Countries"],
+["インドネシア","Indoneshia","इन्डोनेसिया","Countries"],
+["かんこく","Kankoku","दक्षिण कोरिया","Countries"],
+["タイ","Tai","थाइल्याण्ड","Countries"],
+["ちゅうごく","Chuugoku","चीन","Countries"],
+["ドイツ","Doitsu","जर्मनी","Countries"],
+["にほん","Nihon","जापान","Countries"],
+["ブラジル","Burajiru","ब्राजिल","Countries"],
+
+["IMC","Aimu Shii","काल्पनिक कम्पनीको नाम","Names"],
+["パワーでんき","Pawaa Denki","काल्पनिक कम्पनीको नाम","Names"],
+["ブラジルエアー","Burajiru Eaa","काल्पनिक कम्पनीको नाम","Names"],
+["AKC","Eekee Shii","काल्पनिक संस्थाको नाम","Names"],
+["こうべびょういん","Koube Byouin","काल्पनिक अस्पतालको नाम","Names"],
+["さくらだいがく","Sakura Daigaku","काल्पनिक विश्वविद्यालयको नाम","Names"],
+["ふじだいがく","Fuji Daigaku","काल्पनिक विश्वविद्यालयको नाम","Names"]
+];
+
+const lesson1Content = document.getElementById("lesson1-content");
+const lesson1Search = document.getElementById("lesson1-search");
+
+function showLesson1(filter = "") {
+  lesson1Content.innerHTML = "";
+  const groups = ["Vocabulary","Greetings","Countries","Names"];
+  groups.forEach(group => {
+    const matches = lesson1Data.filter(item =>
+      item[3] === group &&
+      item.slice(0,3).join(" ").toLowerCase().includes(filter.toLowerCase())
+    );
+    if (!matches.length) return;
+
+    const heading = document.createElement("h3");
+    heading.textContent = {
+      Vocabulary:"📚 Vocabulary",
+      Greetings:"🤝 Greetings & Introduction",
+      Countries:"🌏 Country Names",
+      Names:"🏢 Company & Institution Names"
+    }[group];
+    heading.style.marginTop = "22px";
+    lesson1Content.appendChild(heading);
+
+    matches.forEach(item => {
+      const card = document.createElement("div");
+      card.style.cssText = "background:white;padding:13px;margin:10px 0;border-radius:9px;border:1px solid #e0e5f5;";
+      
+      const japanese = document.createElement("h3");
+      japanese.textContent = item[0];
+      japanese.style.color = "#243b80";
+
+      const romaji = document.createElement("p");
+      romaji.textContent = "Romaji: " + item[1];
+
+      const nepali = document.createElement("p");
+      nepali.textContent = "नेपाली अर्थ: " + item[2];
+
+      card.append(japanese, romaji, nepali);
+      lesson1Content.appendChild(card);
+    });
+  });
+  if (!lesson1Content.innerHTML) {
+    lesson1Content.textContent = "कुनै शब्द भेटिएन।";
+  }
+}
+
+lesson1Search.addEventListener("input", function() {
+  showLesson1(this.value);
+});
+
+showLesson1();
+
+// Lesson 1 button connects to this section
+const lesson1Button = document.querySelector("#lesson-menu button");
+if (lesson1Button) {
+  lesson1Button.onclick = function() {
+    document.getElementById("lesson1-full").scrollIntoView({behavior:"smooth"});
+  };
+}
+</script>
   
 </body>
 </html>
