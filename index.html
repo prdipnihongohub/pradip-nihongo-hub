@@ -436,5 +436,95 @@ if (lessonButtons[1]) {
   };
 }
 </script>
+  |
+<section id="lesson3-full" style="padding:20px;background:#f5f7ff;border-radius:12px;margin:20px 0;">
+  <h2>Lesson 3 – Vocabulary</h2>
+  <input type="text" id="lesson3-search" placeholder="Search Japanese / Romaji / Nepali..." oninput="searchLesson3()" style="width:100%;padding:12px;margin-bottom:15px;box-sizing:border-box;border-radius:8px;border:1px solid #aaa;">
+  <div id="lesson3-words"></div>
+</section>
+
+<script>
+const lesson3Words = [
+["ここ","Koko","यहाँ"],
+["そこ","Soko","त्यहाँ"],
+["あそこ","Asoko","उ त्यहाँ"],
+["どこ","Doko","कहाँ"],
+["こちら","Kochira","यता / यो ठाउँ"],
+["そちら","Sochira","त्यता / त्यो ठाउँ"],
+["あちら","Achira","उता / उ त्यो ठाउँ"],
+["どちら","Dochira","कुनतिर / कहाँ"],
+["きょうしつ（教室）","Kyoushitsu","कक्षाकोठा"],
+["しょくどう（食堂）","Shokudou","भोजनालय"],
+["じむしょ（事務所）","Jimusho","कार्यालय"],
+["かいぎしつ（会議室）","Kaigishitsu","बैठक कोठा"],
+["うけつけ（受付）","Uketsuke","स्वागत कक्ष"],
+["ロビー","Robii","प्रतीक्षालय"],
+["へや（部屋）","Heya","कोठा"],
+["トイレ / おてあらい（お手洗い）","Toire / Otearai","शौचालय"],
+["かいだん（階段）","Kaidan","सिँढी"],
+["エレベーター","Erebeetaa","लिफ्ट"],
+["エスカレーター","Esukareetaa","चल्ने सिँढी"],
+["じどうはんばいき（自動販売機）","Jidouhanbaiki","स्वचालित सामान बेच्ने मेसिन"],
+["でんわ（電話）","Denwa","टेलिफोन"],
+["[お]くに（[お]国）","[O]kuni","देश"],
+["かいしゃ（会社）","Kaisha","कम्पनी"],
+["うち","Uchi","घर"],
+["くつ（靴）","Kutsu","जुत्ता"],
+["ネクタイ","Nekutai","टाई"],
+["ワイン","Wain","वाइन"],
+["うりば（売り場）","Uriba","बिक्री कक्ष"],
+["ちか（地下）","Chika","भूमिगत तला"],
+["〜かい / 〜がい（〜階）","〜kai / 〜gai","〜 तला"],
+["なんがい（何階）","Nangai","कति औँ तला"],
+["〜えん（〜円）","〜en","〜 येन"],
+["いくら","Ikura","कति पैसा"],
+["ひゃく（百）","Hyaku","एक सय"],
+["せん（千）","Sen","एक हजार"],
+["まん（万）","Man","दश हजार"],
+["すみません","Sumimasen","माफ गर्नुहोस्"],
+["どうも","Doumo","धन्यवाद / धेरै"],
+["いらっしゃいませ","Irasshaimase","स्वागत छ"],
+["[〜を]みせてください（見せてください）","[〜o] misete kudasai","[〜] देखाइदिनुहोस्"],
+["じゃ","Ja","त्यसो भए"],
+["[〜を]ください","[〜o] kudasai","[〜] दिनुहोस्"],
+["イタリア","Itaria","इटाली"],
+["スイス","Suisu","स्विट्जरल्यान्ड"],
+["フランス","Furansu","फ्रान्स"],
+["ジャカルタ","Jakaruta","जकार्ता"],
+["バンコク","Bankoku","बैंकक"],
+["ベルリン","Berurin","बर्लिन"],
+["新大阪","Shin-Osaka","शिन-ओसाका"]
+];
+
+function showLesson3(words) {
+  const area = document.getElementById("lesson3-words");
+  area.innerHTML = "";
+  words.forEach(word => {
+    area.innerHTML += `
+      <div class="word-card">
+        <h3>${word[0]}</h3>
+        <p>Romaji: ${word[1]}</p>
+        <p>नेपाली अर्थ: ${word[2]}</p>
+      </div>`;
+  });
+}
+
+function searchLesson3() {
+  const q = document.getElementById("lesson3-search").value.toLowerCase();
+  showLesson3(lesson3Words.filter(word =>
+    word.join(" ").toLowerCase().includes(q)
+  ));
+}
+
+showLesson3(lesson3Words);
+
+const lesson3Buttons = document.querySelectorAll("#lesson-menu button");
+if (lesson3Buttons[2]) {
+  lesson3Buttons[2].onclick = () => {
+    document.getElementById("lesson3-full").scrollIntoView({behavior:"smooth"});
+  };
+}
+ </script>
+  
 </body>
 </html>
