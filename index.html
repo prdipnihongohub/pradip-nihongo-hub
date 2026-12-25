@@ -2208,7 +2208,40 @@ function finishQuiz(){
   document.getElementById("n5-retry").style.display="inline-block";
   document.getElementById("n5-back").style.display="inline-block";
 }
+function startFinal(){
+  let all=[];
 
+  for(let i=1;i<=25;i++){
+    const words=getLessonWords(i);
+    words.forEach(w=>{
+      all.push({q:w[0],a:w[1]});
+    });
+  }
+
+  if(all.length===0){
+    alert("Vocabulary डेटा भेटिएन।");
+    return;
+  }
+
+  currentMode="final";
+  currentQuestions=all.sort(()=>Math.random()-0.5);
+  currentIndex=0;
+  currentScore=0;
+  answered=false;
+
+  document.getElementById("n5-quiz-area").style.display="block";
+  document.getElementById("n5-quiz-title").textContent="🏆 Final N5 Test";
+  document.getElementById("n5-result").textContent="";
+  document.getElementById("n5-retry").style.display="none";
+  document.getElementById("n5-back").style.display="none";
+
+  showQuestion();
+
+  document.getElementById("n5-quiz-area").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
 function retryQuiz(){
   if(currentMode==="lesson"){
     startLesson(currentLesson);
