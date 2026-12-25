@@ -2061,45 +2061,6 @@ function startLesson(n){
 
 /* Final N5 test */
 
-function startFinal(){
-  let all=[];
-
-  for(let i=1;i<=25;i++){
-    const words=getLessonWords(i);
-    words.forEach(w=>all.push({q:w[0],a:w[1]}));
-  }
-
-  if(all.length===0){
-    alert("Vocabulary डेटा भेटिएन।");
-    return;
-  }
-
-  currentMode="final";
-  currentQuestions=all.sort(()=>Math.random()-0.5);
-  startQuiz("🏆 Final N5 Test");
-}
-
-/* Quiz engine */
-
-function startQuiz(title){
-  currentIndex=0;
-  currentScore=0;
-  answered=false;
-
-  document.getElementById("n5-quiz-area").style.display="block";
-  document.getElementById("n5-quiz-title").textContent=title;
-  document.getElementById("n5-result").textContent="";
-  document.getElementById("n5-retry").style.display="none";
-  document.getElementById("n5-back").style.display="none";
-
-  showQuestion();
-
-  document.getElementById("n5-quiz-area").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
-
 function showQuestion(){
   answered=false;
 
@@ -2112,17 +2073,16 @@ function showQuestion(){
   document.getElementById("n5-feedback").textContent="";
   document.getElementById("n5-next").style.display="none";
 
-  const wrong = [...new Set(
-  currentQuestions
-    .map(x => x.a)
-    .filter(x => x && x !== q.a)
-)];
+  const wrong=[...new Set(
+    currentQuestions
+      .map(x=>x.a)
+      .filter(x=>x && x!==q.a)
+  )];
 
-const shuffledWrong = wrong.sort(() => Math.random() - 0.5);
+  const shuffledWrong=wrong.sort(()=>Math.random()-0.5);
 
-const options = [q.a, ...shuffledWrong.slice(0, 3)]
-  .sort(() => Math.random() - 0.5);
-    .slice(0,4);
+  const options=[q.a,...shuffledWrong.slice(0,3)]
+    .sort(()=>Math.random()-0.5);
 
   const area=document.getElementById("n5-options");
   area.innerHTML="";
@@ -2135,8 +2095,6 @@ const options = [q.a, ...shuffledWrong.slice(0, 3)]
     area.appendChild(btn);
   });
 }
-
-function checkAnswer(answer){
   if(answered)return;
   answered=true;
 
