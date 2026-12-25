@@ -177,7 +177,11 @@ for (let i = 1; i <= 50; i++) {
   btn.textContent = "Lesson " + i;
   btn.style.cssText = "padding:12px 4px; border:0; border-radius:8px; background:#243b80; color:white;";
   btn.onclick = function() {
-    alert("Lesson " + i + " vocabulary is coming soon!");
+    if (i >= 6 && i <= 10) {
+  document.getElementById("lesson" + i).scrollIntoView({behavior:"smooth"});
+} else {
+  alert("Lesson " + i + " vocabulary is coming soon!");
+}
   };
   menu.appendChild(btn);
 }
