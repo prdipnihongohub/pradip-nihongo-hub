@@ -2112,12 +2112,16 @@ function showQuestion(){
   document.getElementById("n5-feedback").textContent="";
   document.getElementById("n5-next").style.display="none";
 
-  const wrong=currentQuestions
-    .map(x=>x.a)
-    .filter(x=>x!==q.a);
+  const wrong = [...new Set(
+  currentQuestions
+    .map(x => x.a)
+    .filter(x => x && x !== q.a)
+)];
 
-  const options=[...new Set([q.a,...wrong])]
-    .sort(()=>Math.random()-0.5)
+const shuffledWrong = wrong.sort(() => Math.random() - 0.5);
+
+const options = [q.a, ...shuffledWrong.slice(0, 3)]
+  .sort(() => Math.random() - 0.5);
     .slice(0,4);
 
   const area=document.getElementById("n5-options");
