@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pradip Nihongo Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f6fc;color:#172554}
+header{background:#172554;color:white;text-align:center;padding:25px 12px}
+header h1{font-size:25px;margin-bottom:8px}
+header p{color:#bfdbfe;font-size:13px}
+nav{background:#1e3a8a;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;font-size:13px}
+.hero{margin:18px;padding:30px 18px;background:linear-gradient(135deg,#172554,#2563eb);color:white;border-radius:18px;text-align:center}
+.hero h2{font-size:25px;margin-bottom:12px}
+.hero p{font-size:14px;line-height:1.7;margin-bottom:18px}
+.hero a{display:inline-block;background:white;color:#1e3a8a;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:bold}
+.section{padding:20px}
+.section h2{font-size:21px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:white;padding:20px 10px;border-radius:15px;text-align:center;box-shadow:0 3px 12px #00000010}
+.card .emoji{font-size:32px}
+.card h3{font-size:15px;margin:10px 0}
+.card p{font-size:12px;color:#64748b;line-height:1.5}
+.about{background:white;padding:20px;border-radius:15px;line-height:1.7}
+footer{background:#172554;color:white;text-align:center;padding:25px 10px;margin-top:25px;font-size:13px;line-height:2}
+</style>
+</head>
+<body>
+<header>
+<h1>🎌 Pradip Nihongo Hub</h1>
+<p>Learn Japanese Easily with Nepali Meaning</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#lessons">Lessons</a>
+<a href="#about">About</a>
+</nav>
+<section class="hero" id="home">
+<h2>日本語を楽しく学ぼう!</h2>
+<p>Welcome to Pradip Nihongo Hub.<br>Learn Japanese from Beginner to JFT-Basic with Nepali meanings.</p>
+<a href="#lessons">Start Learning →</a>
+</section>
+<section class="section" id="lessons">
+<h2>📚 Our Learning Programs</h2>
+<div class="cards">
+<div class="card"><div class="emoji">📚</div><h3>Vocabulary</h3><p>Japanese Words with Nepali Meaning</p></div>
+<div class="card"><div class="emoji">🎯</div><h3>Random Quiz</h3><p>Test Your Vocabulary Knowledge</p></div>
+<div class="card"><div class="emoji">🈶</div><h3>N5 / N4 Kanji</h3><p>Learn Japanese Kanji Easily</p></div>
+<div class="card"><div class="emoji">📖</div><h3>Grammar</h3><p>Japanese Grammar with Nepali Meaning</p></div>
+<div class="card"><div class="emoji">🎧</div><h3>Listening</h3><p>Improve Your Japanese Listening</p></div>
+<div class="card"><div class="emoji">📕</div><h3>Irodori Lessons</h3><p>Study Japanese with Irodori</p></div>
+<div class="card"><div class="emoji">📝</div><h3>JFT-Basic Test</h3><p>Practice Mock Examination</p></div>
+<div class="card"><div class="emoji">📊</div><h3>Student Progress</h3><p>Track Your Learning Progress</p></div>
+</div>
+</section>
+<section class="section" id="about">
+<h2>🇯🇵 About Us</h2>
+<div class="about">
+Pradip Nihongo Hub is a free Japanese learning platform designed to help Nepali students learn Japanese easily.
+</div>
+</section>
+<footer>
+🎌 Pradip Nihongo Hub<br>
+Learn Japanese, Build Your Future.<br>
+© 2026 All Rights Reserved.
+</footer>
+  |
+<!-- Japanese Vocabulary Section -->
+<section id="vocabulary" style="padding:25px; background:#f4f7ff; border-radius:12px; margin:20px;">
+  <h2>📚 Japanese Vocabulary</h2>
+  <p>Japanese शब्दहरू नेपाली अर्थसहित सिकौँ।</p>
+
+  <input
+    type="text"
+    id="wordSearch"
+    placeholder="Search Japanese or Nepali..."
+    style="width:100%; padding:12px; margin:15px 0; border-radius:8px; border:1px solid #ccc;"
+  >
+
+  <div id="wordList">
+  <div class="word">
+    <p>こんにちは - hello - नमस्कार</p>
+  </div>
+
+  <div class="word">
+    <p>ありがとう（有難う） - thank you - धन्यवाद</p>
+  </div>
+
+  <div class="word">
+    <p>みず（水） - water - पानी</p>
+  </div>
+
+  <div class="word">
+    <p>がっこう（学校） - school - विद्यालय</p>
+  </div>
+  </div>
+  </div>
+</section>
+
+<style>
+.word {
+  background: white;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+</style>
+
+<script>
+document.getElementById("wordSearch").addEventListener("input", function() {
+  let search = this.value.toLowerCase();
+  document.querySelectorAll(".word").forEach(function(item) {
+    item.style.display = item.innerText.toLowerCase().includes(search)
+      ? "block" : "none";
+  });
+});
+  </script>
+
+<section id="lesson1" style="padding:20px; margin:20px; background:#eef4ff; border-radius:12px;">
+  <h2>📘 Lesson 1: Japanese Greetings</h2>
+  <p>जापानी भाषामा अभिवादन गर्न सिकौँ।</p>
+
+  <div class="word">
+    <p>おはようございます - good morning - शुभ प्रभात</p>
+  </div>
+
+  <div class="word">
+    <p>こんにちは - hello - नमस्कार</p>
+  </div>
+
+  <div class="word">
+    <p>こんばんは - good evening - शुभ साँझ</p>
+  </div>
+
+  <div class="word">
+    <p>おやすみなさい - good night - शुभ रात्री</p>
+  </div>
+
+  <div class="word">
+    <p>ありがとう - thank you - धन्यवाद</p>
+  </div>
+
+  <div class="word">
+    <p>すみません - excuse me; sorry - माफ गर्नुहोस्</p>
+  </div>
+</section>
+  |
+<section id="all-lessons" style="padding:20px; margin:20px; background:#f4f7ff; border-radius:12px;">
+  <h2>📚 Minna no Nihongo Vocabulary</h2>
+  <p>Choose your lesson (1–50)</p>
+
+  <div id="lesson-menu" style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px;">
+  </div>
+</section>
+
+<script>
+const menu = document.getElementById("lesson-menu");
+
+for (let i = 1; i <= 50; i++) {
+  const btn = document.createElement("button");
+  btn.textContent = "Lesson " + i;
+  btn.style.cssText = "padding:12px 4px; border:0; border-radius:8px; background:#243b80; color:white;";
+  btn.onclick = function() {
+    if (i >= 6 && i <= 10) {
+  document.getElementById("lesson" + i).scrollIntoView({behavior:"smooth"});
+} else {
+  alert("Lesson " + i + " vocabulary is coming soon!");
+}
+  };
+  menu.appendChild(btn);
+}
+</script>
+  |
+<section id="lesson1-full" style="padding:20px;margin:20px auto;max-width:900px;background:#f4f7ff;border-radius:14px;">
+<h2>📘 Minna no Nihongo - Lesson 1</h2>
+<p>Japanese Vocabulary: Kanji - English - Nepali</p>
+
+<input id="lesson1-search" type="text" placeholder="Search Japanese / English / Nepali..." style="width:100%;padding:13px;margin:15px 0;border:1px solid #aaa;border-radius:8px;">
+<div id="lesson1-content"></div>
+</section>
+
+<script>
+const lesson1Data = [
+["わたし（私）", "I", "म", "Vocabulary"],
+["あなた", "You", "तपाईं", "Vocabulary"],
+["あのひと（あの人）", "That person", "त्यो व्यक्ति", "Vocabulary"],
+["あのかた（あの方）", "That person (polite)", "उहाँ", "Vocabulary"],
+["〜さん", "Mr. / Ms.", "श्री / श्रीमती", "Vocabulary"],
+["〜ちゃん", "Child name suffix", "सानो बच्चाको नाम पछाडि लगाउने शब्द", "Vocabulary"],
+["〜くん", "Boy name suffix", "केटाको नाम पछाडि लगाउने शब्द", "Vocabulary"],
+["せんせい（先生）", "Teacher", "शिक्षक", "Vocabulary"],
+["きょうし（教師）", "Teacher", "शिक्षक", "Vocabulary"],
+["がくせい（学生）", "Student", "विद्यार्थी", "Vocabulary"],
+["かいしゃいん（会社員）", "Company employee", "कम्पनी कर्मचारी", "Vocabulary"],
+["しゃいん（社員）", "Company employee", "कम्पनीको कर्मचारी", "Vocabulary"],
+["ぎんこういん（銀行員）", "Bank employee", "बैंक कर्मचारी", "Vocabulary"],
+["いしゃ（医者）", "Doctor", "डाक्टर", "Vocabulary"],
+["けんきゅうしゃ（研究者）", "Researcher", "अनुसन्धानकर्ता", "Vocabulary"],
+["だいがく（大学）", "University", "विश्वविद्यालय", "Vocabulary"],
+["びょういん（病院）", "Hospital", "अस्पताल", "Vocabulary"],
+["だれ（誰）", "Who", "को", "Vocabulary"],
+["どなた", "Who (polite)", "को (आदरार्थी)", "Vocabulary"],
+["〜さい（〜歳）", "Years old", "वर्ष उमेर", "Vocabulary"],
+["なんさい（何歳）", "How old", "कति वर्षको", "Vocabulary"],
+["おいくつ", "How old (polite)", "कति वर्षको (आदरार्थी)", "Vocabulary"],
+["はい", "Yes", "हो", "Vocabulary"],
+["いいえ", "No", "होइन", "Vocabulary"],
+["はじめまして", "How do you do?", "पहिलो भेटमा भनिने अभिवादन", "Greetings"],
+["〜から きました", "I am from ~", "म ~ बाट आएको हुँ", "Greetings"],
+["どうぞ よろしく", "Nice to meet you", "तपाईंसँग परिचित भएर खुसी लाग्यो", "Greetings"],
+["よろしく おねがいします", "Please treat me favorably", "कृपया राम्रो सम्बन्ध राखिदिनुहोला", "Greetings"],
+["しつれいですが", "Excuse me, but", "माफ गर्नुहोस्, तर", "Greetings"],
+["おなまえは？", "What is your name?", "तपाईंको नाम के हो?", "Greetings"],
+["こちらは 〜さんです", "This is Mr. / Ms. ~", "उहाँ ~ हुनुहुन्छ", "Greetings"],
+["アメリカ", "America", "अमेरिका", "Countries"],
+["イギリス", "United Kingdom", "बेलायत", "Countries"],
+["インド", "India", "भारत", "Countries"],
+["インドネシア", "Indonesia", "इन्डोनेसिया", "Countries"],
+["かんこく（韓国）", "South Korea", "दक्षिण कोरिया", "Countries"],
+["タイ", "Thailand", "थाइल्यान्ड", "Countries"],
+["ちゅうごく（中国）", "China", "चीन", "Countries"],
+["ドイツ", "Germany", "जर्मनी", "Countries"],
+["にほん（日本）", "Japan", "जापान", "Countries"],
+["ブラジル", "Brazil", "ब्राजिल", "Countries"],
+["IMC", "IMC", "आईएमसी कम्पनी", "Names"],
+["パワーでんき", "Power Denki", "पावर डेन्की कम्पनी", "Names"],
+["ブラジルエアー", "Brazil Air", "ब्राजिल एयर", "Names"],
+["AKC", "AKC", "एकेसी कम्पनी", "Names"],
+["こうべびょういん（神戸病院）", "Kobe Hospital", "कोबे अस्पताल", "Names"],
+["さくらだいがく（桜大学）", "Sakura University", "साकुरा विश्वविद्यालय", "Names"],
+["ふじだいがく（富士大学）", "Fuji University", "फुजी विश्वविद्यालय", "Names"]
+];
+
+const lesson1Content = document.getElementById("lesson1-content");
+const lesson1Search = document.getElementById("lesson1-search");
+
+function showLesson1(filter = "") {
+  lesson1Content.innerHTML = "";
+  const groups = ["Vocabulary","Greetings","Countries","Names"];
+  groups.forEach(group => {
+    const matches = lesson1Data.filter(item =>
+      item[3] === group &&
+      item.slice(0,3).join(" ").toLowerCase().includes(filter.toLowerCase())
+    );
+    if (!matches.length) return;
+
+    const heading = document.createElement("h3");
+    heading.textContent = {
+      Vocabulary:"📚 Vocabulary",
+      Greetings:"🤝 Greetings & Introduction",
+      Countries:"🌏 Country Names",
+      Names:"🏢 Company & Institution Names"
+    }[group];
+    heading.style.marginTop = "22px";
+    lesson1Content.appendChild(heading);
+
+    matches.forEach(item => {
+      const card = document.createElement("div");
+      card.style.cssText = "background:white;padding:13px;margin:10px 0;border-radius:9px;border:1px solid #e0e5f5;";
+      
+      const line = document.createElement("p");
+      line.textContent = item[0] + " - " + item[1] + " - " + item[2];
+      line.style.cssText = "font-weight:600;line-height:1.8;color:#243b80;";
+      card.appendChild(line);
+      lesson1Content.appendChild(card);
+    });
+  });
+  if (!lesson1Content.innerHTML) {
+    lesson1Content.textContent = "कुनै शब्द भेटिएन।";
+  }
+}
+
+lesson1Search.addEventListener("input", function() {
+  showLesson1(this.value);
+});
+
+showLesson1();
+
+// Lesson 1 button connects to this section
+const lesson1Button = document.querySelector("#lesson-menu button");
+if (lesson1Button) {
+  lesson1Button.onclick = function() {
+    document.getElementById("lesson1-full").scrollIntoView({behavior:"smooth"});
+  };
+}
+</script>
+  |<section id="lesson2-full">
+  <h2>Lesson 2 – Vocabulary</h2>
+  <input
+    type="text"
+    id="lesson2-search"
+    placeholder="Search Japanese / English / Nepali..."
+    oninput="searchLesson2()"
+  >
+
+  <div id="lesson2-words"></div>
+</section>
+
+<style>
+#lesson2-full {
+  padding: 20px;
+  background: #f5f7ff;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+#lesson2-full h2 {
+  color: #243b80;
+  margin-bottom: 15px;
+}
+#lesson2-search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.word-card {
+  background: white;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 9px;
+  box-shadow: 0 2px 5px #ddd;
+}
+.word-card h3 {
+  color: #174ea6;
+  margin-bottom: 5px;
+}
+</style>
+
+<script>
+const lesson2Words = [
+["これ","Kore","यो"],
+["それ","Sore","त्यो"],
+["あれ","Are","उ त्यो"],
+["この〜","Kono","यो ..."],
+["その〜","Sono","त्यो ..."],
+["あの〜","Ano","उ त्यो ..."],
+["ほん（本）","Hon","पुस्तक"],
+["じしょ（辞書）","Jisho","शब्दकोश"],
+["ざっし（雑誌）","Zasshi","पत्रिका"],
+["しんぶん（新聞）","Shinbun","समाचारपत्र"],
+["ノート","Nooto","कापी"],
+["てちょう（手帳）","Techou","पकेट डायरी"],
+["めいし（名刺）","Meishi","भिजिटिङ कार्ड"],
+["カード","Kaado","कार्ड"],
+["えんぴつ（鉛筆）","Enpitsu","पेन्सिल"],
+["ボールペン","Boorupen","बलपेन"],
+["シャープペンシル","Shaapu penshiru","मेन्सिल"],
+["かぎ","Kagi","चाबी"],
+["とけい（時計）","Tokei","घडी"],
+["かさ（傘）","Kasa","छाता"],
+["かばん","Kaban","झोला"],
+["CD","Shii Dii","सीडी"],
+["テレビ","Terebi","टेलिभिजन"],
+["ラジオ","Rajio","रेडियो"],
+["カメラ","Kamera","क्यामेरा"],
+["コンピューター","Konpyuutaa","कम्प्युटर"],
+["くるま（車）","Kuruma","गाडी"],
+["つくえ（机）","Tsukue","डेस्क"],
+["いす","Isu","कुर्सी"],
+["チョコレート","Chokoreeto","चकलेट"],
+["コーヒー","Koohii","कफी"],
+["[お]みやげ（[お]土産）","[O]miyage","कोसेली"],
+["えいご（英語）","Eigo","अङ्ग्रेजी भाषा"],
+["にほんご（日本語）","Nihongo","जापानी भाषा"],
+["〜ご（〜語）","〜go","〜 भाषा"],
+["なん（何）","Nan","के"],
+["そう","Sou","त्यस्तै / हो"],
+["あのう","Anou","सुन्नुहोस्"],
+["えっ","E","ए!"],
+["どうぞ","Douzo","लिनुहोस्"],
+["[どうも]ありがとう[ございます]","[Doumo] arigatou [gozaimasu]","[धेरै] धन्यवाद"],
+["そうですか","Sou desu ka","हो र?"],
+["ちがいます（違います）","Chigaimasu","होइन / फरक छ"],
+["あ","A","अँ"],
+["これからおせわになります（お世話になります）","Kore kara osewa ni narimasu","अबदेखि तपाईंको सहयोगको अपेक्षा गर्दछु"],
+["こちらこそ[どうぞ]よろしく","Kochira koso [douzo] yoroshiku","म पनि तपाईंको सहयोगको अपेक्षा गर्दछु"],
+["[おねがいします]（[お願いします]）","[Onegaishimasu]","[कृपया]"]
+];
+
+const englishMeanings = {"これ": "this", "それ": "that (near you)", "あれ": "that (over there)", "この〜": "this ~", "その〜": "that ~", "あの〜": "that ~ (over there)", "ほん（本）": "book", "じしょ（辞書）": "dictionary", "ざっし（雑誌）": "magazine", "しんぶん（新聞）": "newspaper", "ノート": "notebook", "てちょう（手帳）": "pocket diary", "めいし（名刺）": "business card", "カード": "card", "えんぴつ（鉛筆）": "pencil", "ボールペン": "ballpoint pen", "シャープペンシル": "mechanical pencil", "かぎ": "key", "とけい（時計）": "watch; clock", "かさ（傘）": "umbrella", "かばん": "bag", "CD": "CD", "テレビ": "television", "ラジオ": "radio", "カメラ": "camera", "コンピューター": "computer", "くるま（車）": "car", "つくえ（机）": "desk", "いす": "chair", "チョコレート": "chocolate", "コーヒー": "coffee", "[お]みやげ（[お]土産）": "souvenir", "えいご（英語）": "English language", "にほんご（日本語）": "Japanese language", "〜ご（〜語）": "~ language", "なん（何）": "what", "そう": "so; that way", "あのう": "um; excuse me", "えっ": "what?; huh?", "どうぞ": "please; here you are", "[どうも]ありがとう[ございます]": "thank you [very much]", "そうですか": "is that so?", "ちがいます（違います）": "that is different; no", "あ": "oh; ah", "これからおせわになります（お世話になります）": "I look forward to your support", "こちらこそ[どうぞ]よろしく": "same here; pleased to meet you", "[おねがいします]（[お願いします]）": "please", "ここ": "here", "そこ": "there (near listener)", "あそこ": "over there", "どこ": "where", "こちら": "this way; here (polite)", "そちら": "there; your place", "あちら": "that way over there (polite)", "どちら": "which way; where (polite)", "きょうしつ（教室）": "classroom", "しょくどう（食堂）": "dining hall", "じむしょ（事務所）": "office", "かいぎしつ（会議室）": "meeting room", "うけつけ（受付）": "reception desk", "ロビー": "lobby", "へや（部屋）": "room", "トイレ / おてあらい（お手洗い）": "toilet; restroom", "かいだん（階段）": "stairs", "エレベーター": "elevator", "エスカレーター": "escalator", "じどうはんばいき（自動販売機）": "vending machine", "でんわ（電話）": "telephone", "[お]くに（[お]国）": "country", "かいしゃ（会社）": "company", "うち": "home; house", "くつ（靴）": "shoes", "ネクタイ": "necktie", "ワイン": "wine", "うりば（売り場）": "sales counter; department", "ちか（地下）": "basement", "〜かい / 〜がい（〜階）": "~th floor", "なんがい（何階）": "which floor", "〜えん（〜円）": "~ yen", "いくら": "how much", "ひゃく（百）": "one hundred", "せん（千）": "one thousand", "まん（万）": "ten thousand", "すみません": "excuse me; I’m sorry", "どうも": "thanks; very", "いらっしゃいませ": "welcome (to a shop)", "[〜を]みせてください（見せてください）": "please show me [~]", "じゃ": "well then", "[〜を]ください": "please give me [~]", "イタリア": "Italy", "スイス": "Switzerland", "フランス": "France", "ジャカルタ": "Jakarta", "バンコク": "Bangkok", "ベルリン": "Berlin", "新大阪": "Shin-Osaka", "おきます（起きます）": "get up; wake up", "ねます（寝ます）": "sleep; go to bed", "はたらきます（働きます）": "work", "やすみます（休みます）": "rest; take a day off", "べんきょうします（勉強します）": "study", "おわります（終わります）": "finish; end", "デパート": "department store", "ぎんこう（銀行）": "bank", "ゆうびんきょく（郵便局）": "post office", "としょかん（図書館）": "library", "びじゅつかん（美術館）": "art museum", "いま（今）": "now", "〜じ（〜時）": "~ o’clock", "〜ふん / 〜ぷん（〜分）": "~ minutes", "はん（半）": "half", "なんじ（何時）": "what time", "なんぷん（何分）": "how many minutes", "ごぜん（午前）": "a.m.; morning", "ごご（午後）": "p.m.; afternoon", "あさ（朝）": "morning", "ひる（昼）": "noon; daytime", "ばん / よる（晩・夜）": "evening; night", "おととい": "the day before yesterday", "きのう": "yesterday", "きょう": "today", "あした": "tomorrow", "あさって": "the day after tomorrow", "けさ": "this morning", "こんばん（今晩）": "tonight", "やすみ（休み）": "holiday; rest", "ひるやすみ（昼休み）": "lunch break", "しけん（試験）": "examination; test", "かいぎ（会議）": "meeting", "えいが（映画）": "movie; film", "まいあさ（毎朝）": "every morning", "まいばん（毎晩）": "every evening", "まいにち（毎日）": "every day", "げつようび（月曜日）": "Monday", "かようび（火曜日）": "Tuesday", "すいようび（水曜日）": "Wednesday", "もくようび（木曜日）": "Thursday", "きんようび（金曜日）": "Friday", "どようび（土曜日）": "Saturday", "にちようび（日曜日）": "Sunday", "なんようび（何曜日）": "what day of the week", "〜から": "from ~", "〜まで": "until ~; to ~", "〜と〜": "~ and ~", "たいへんですね（大変ですね）": "that sounds tough", "ばんごう（番号）": "number", "なんばん（何番）": "what number", "ニューヨーク": "New York", "ペキン": "Beijing", "ロサンゼルス": "Los Angeles", "ロンドン": "London", "あすか": "Asuka (name)", "アップル銀行": "Apple Bank", "みどり図書館": "Midori Library", "やまと美術館": "Yamato Art Museum", "いきます（行きます）": "go", "きます（来ます）": "come", "かえります（帰ります）": "return; go home", "がっこう（学校）": "school", "スーパー": "supermarket", "えき（駅）": "station", "ひこうき（飛行機）": "airplane", "ふね（船）": "ship; boat", "でんしゃ（電車）": "train", "ちかてつ（地下鉄）": "subway", "しんかんせん（新幹線）": "Shinkansen; bullet train", "バス": "bus", "タクシー": "taxi", "じてんしゃ（自転車）": "bicycle", "あるいて（歩いて）": "on foot", "ひと（人）": "person", "ともだち（友達）": "friend", "かれ（彼）": "he; boyfriend", "かのじょ（彼女）": "she; girlfriend", "かぞく（家族）": "family", "ひとりで（一人で）": "alone; by oneself", "せんしゅう（先週）": "last week", "こんしゅう（今週）": "this week", "らいしゅう（来週）": "next week", "せんげつ（先月）": "last month", "こんげつ（今月）": "this month", "らいげつ（来月）": "next month", "きょねん（去年）": "last year", "ことし": "this year", "らいねん（来年）": "next year", "〜ねん（〜年）": "~ year(s)", "なんねん（何年）": "what year; how many years", "〜がつ（〜月）": "~ month", "なんがつ（何月）": "what month", "ついたち（1日）": "the first day of the month", "ふつか（2日）": "the second day; two days", "みっか（3日）": "the third day; three days", "よっか（4日）": "the fourth day; four days", "いつか（5日）": "the fifth day; five days", "むいか（6日）": "the sixth day; six days", "なのか（7日）": "the seventh day; seven days", "ようか（8日）": "the eighth day; eight days", "ここのか（9日）": "the ninth day; nine days", "とおか（10日）": "the tenth day; ten days", "じゅうよっか（14日）": "the fourteenth day", "はつか（20日）": "the twentieth day", "にじゅうよっか（24日）": "the twenty-fourth day", "〜にち（〜日）": "~ day; date", "なんにち（何日）": "what date; how many days", "いつ": "when", "たんじょうび（誕生日）": "birthday", "そうですね": "that is right; let me see", "[どうも]ありがとうございました": "thank you very much", "どういたしまして": "you are welcome", "〜ばんせん（〜番線）": "platform number ~", "つぎの（次の）": "next", "ふつう（普通）": "local train", "きゅうこう（急行）": "express train", "とっきゅう（特急）": "limited express train", "甲子園": "Koshien", "大阪城": "Osaka Castle", "います [こどもが〜]": "have [a child]", "います [にほんに〜]": "stay; live [in Japan]", "かかります": "take; cost (time or money)", "やすみます [かいしゃを〜]": "take a day off [from work]", "ひとつ": "one (thing)", "ふたつ": "two (things)", "みっつ": "three (things)", "よっつ": "four (things)", "いつつ": "five (things)", "むっつ": "six (things)", "ななつ": "seven (things)", "やっつ": "eight (things)", "ここのつ": "nine (things)", "とお": "ten (things)", "いくつ": "how many; how old", "ひとり": "one person", "ふたり": "two people", "〜にん": "~ people", "〜だい": "counter for machines and vehicles", "〜まい": "counter for flat objects", "〜かい": "~ times", "りんご": "apple", "みかん": "mandarin orange", "サンドイッチ": "sandwich", "カレー[ライス]": "curry [and rice]", "アイスクリーム": "ice cream", "きって": "postage stamp", "はがき": "postcard", "ふうとう": "envelope", "りょうしん": "parents", "きょうだい": "brothers and sisters; siblings", "あに": "my older brother", "おにいさん": "someone else’s older brother", "あね": "my older sister", "おねえさん": "someone else’s older sister", "おとうと": "my younger brother", "おとうとさん": "someone else’s younger brother", "いもうと": "my younger sister", "いもうとさん": "someone else’s younger sister", "がいこく": "foreign country", "りゅうがくせい": "international student", "クラス": "class", "〜じかん": "~ hours", "〜しゅうかん": "~ weeks", "〜かげつ": "~ months", "〜ねん": "~ years", "〜ぐらい": "about; approximately", "どのくらい": "how long; how much", "ぜんぶで": "in total", "みんな": "everyone", "〜だけ": "only ~", "かしこまりました": "certainly; understood (polite)", "いい [お]てんきですね": "nice weather, isn’t it?", "おでかけですか": "are you going out?", "ちょっと 〜まで": "just to ~ for a little while", "いってらっしゃい": "see you; take care", "いってきます": "I’m leaving; see you", "ふなびん": "surface mail; sea mail", "こうくうびん": "airmail", "おねがいします": "please", "オーストラリア": "Australia", "かんたん[な]": "easy; simple", "ちかい": "near; close", "とおい": "far", "はやい": "early; fast", "おそい": "late; slow", "おおい [ひとが〜]": "many [people]", "すくない [ひとが〜]": "few [people]", "あたたかい": "warm", "すずしい": "cool; refreshing", "あまい": "sweet", "からい": "spicy; hot", "おもい": "heavy", "かるい": "light", "いい [コーヒーが〜]": "like [coffee]; be good", "きせつ": "season", "はる": "spring", "なつ": "summer", "あき": "autumn; fall", "ふゆ": "winter", "てんき": "weather", "あめ": "rain", "ゆき": "snow", "くもり": "cloudy weather", "ホテル": "hotel", "くうこう": "airport", "うみ": "sea; ocean", "せかい": "world", "パーティー": "party", "[お]まつり": "festival", "あそびます": "play; spend time", "およぎます": "swim", "むかえます": "go to meet; welcome", "つかれます": "get tired", "けっこんします": "get married", "かいものします": "go shopping", "しょくじします": "have a meal", "さんぽします [こうえんを〜]": "take a walk [in the park]", "たいへん[な]": "hard; difficult", "ほしい": "want; desire", "ひろい": "wide; spacious", "せまい": "narrow; small", "プール": "swimming pool", "かわ": "river", "びじゅつ": "fine arts", "つり": "fishing", "スキー": "skiing", "しゅうまつ": "weekend", "[お]しょうがつ": "New Year", "〜ごろ": "about; around (time)", "なにか": "something", "どこか": "somewhere", "すきやき": "sukiyaki", "さしみ": "sashimi; sliced raw fish", "[お]すし": "sushi", "てんぷら": "tempura", "ぶたにく": "pork", "とりにく": "chicken", "ぎゅうにく": "beef", "レモン": "lemon", "いけばな": "flower arrangement", "もみじ": "autumn leaves; maple leaves", "どちらも": "both", "いちばん": "the most; number one", "ずっと": "much; by far", "はじめて": "for the first time", "ただいま": "I’m home", "おかえりなさい": "welcome home", "わあ、すごい ひとですね": "wow, there are so many people!", "つかれました": "I’m tired", "祇園祭": "Gion Festival", "ホンコン": "Hong Kong", "シンガポール": "Singapore", "ABC ストア / ジャパン": "ABC Store / Japan (fictional names)", "つけます": "turn on; switch on", "けします": "turn off; switch off", "あけます": "open", "しめます": "close", "いそぎます": "hurry", "まちます": "wait", "もちます": "hold; carry", "とります": "take; pass", "てつだいます": "help", "よびます": "call; invite", "はなします": "speak; talk", "つかいます": "use", "とめます": "stop; park", "みせます": "show", "おしえます [じゅうしょを〜]": "tell [an address]; teach", "すわります": "sit down", "たちます": "stand up", "はいります [きっさてんに〜]": "enter [a coffee shop]", "でます [きっさてんを〜]": "leave [a coffee shop]", "ふります [あめが〜]": "fall [rain]", "コピーします": "make a copy", "でんき": "electricity; light", "エアコン": "air conditioner", "パスポート": "passport", "なまえ": "name", "じゅうしょ": "address", "ちず": "map", "しお": "salt", "さとう": "sugar", "のどが かわきます": "be thirsty", "おなかが すきます": "be hungry", "そう しましょう": "let’s do that", "ご注文は？": "may I take your order?", "ていしょく": "set meal", "ぎゅうどん": "beef bowl", "[しょうしょう] おまち ください": "please wait a moment", "〜で ございます": "it is ~ (very polite)", "べつべつに": "separately", "おきます": "put; place", "つくります": "make; produce", "うります": "sell", "しります": "know", "すみます": "live; reside", "けんきゅうします": "research; study", "しりょう": "materials; data", "カタログ": "catalogue", "じこくひょう": "timetable", "ふく": "clothes", "せいひん": "products", "ソフト": "software", "でんしじしょ": "electronic dictionary", "けいざい": "economics", "しやくしょ": "city hall; municipal office", "こうこう": "high school", "はいしゃ": "dentist", "どくしん": "single; unmarried", "みなさん": "everyone", "おもいだします": "remember; recall", "いらっしゃいます": "be; go; come (honorific)", "もんだい": "question; problem", "こたえ": "answer", "よみかた": "way of reading; pronunciation", "〜かた": "way of doing ~", "まっすぐ": "straight", "ゆっくり": "slowly", "すぐ": "immediately; soon", "また": "again", "あとで": "later", "もう すこし": "a little more", "もう 〜": "another ~; more ~", "さあ": "well; come on", "あれ？": "huh?; oh?", "しんごうを みぎへ まがって ください": "please turn right at the traffic light", "これで おねがいします": "this one, please", "おつり": "change (money)", "日本橋": "Nipponbashi", "みんなの インタビュー / みどり町": "Minna no Interview / Midorimachi (fictional names)", "アキックス / おはようテレビ": "Akikkusu / Ohayou TV (fictional company and television program)"};
+function getEnglish(japanese) {
+  return englishMeanings[japanese] || "fictional company / TV program";
+}
+
+function showLesson2(words) {
+  const area = document.getElementById("lesson2-words");
+  area.innerHTML = "";
+  words.forEach(word => {
+    area.innerHTML += `<div class="word-card"><p style="font-weight:600;line-height:1.8;color:#243b80;">${word[0]} - ${getEnglish(word[0])} - ${word[2]}</p></div>`;
+  });
+}
+
+function searchLesson2() {
+  const q = document.getElementById("lesson2-search").value.toLowerCase();
+  const filtered = lesson2Words.filter(word =>
+    (word[0] + " " + getEnglish(word[0]) + " " + word[2]).toLowerCase().includes(q)
+  );
+  showLesson2(filtered);
+}
+
+showLesson2(lesson2Words);
+
+const lessonButtons = document.querySelectorAll("#lesson-menu button");
+if (lessonButtons[1]) {
+  lessonButtons[1].onclick = () => {
+    document.getElementById("lesson2-full").scrollIntoView({
+      behavior: "smooth"
+    });
+  };
+}
+</script>
+  |
+<section id="lesson3-full" style="padding:20px;background:#f5f7ff;border-radius:12px;margin:20px 0;">
+  <h2>Lesson 3 – Vocabulary</h2>
+  <input type="text" id="lesson3-search" placeholder="Search Japanese / English / Nepali..." oninput="searchLesson3()" style="width:100%;padding:12px;margin-bottom:15px;box-sizing:border-box;border-radius:8px;border:1px solid #aaa;">
+  <div id="lesson3-words"></div>
+</section>
+
+<script>
+const lesson3Words = [
+["ここ","Koko","यहाँ"],
+["そこ","Soko","त्यहाँ"],
+["あそこ","Asoko","उ त्यहाँ"],
+["どこ","Doko","कहाँ"],
+["こちら","Kochira","यता / यो ठाउँ"],
+["そちら","Sochira","त्यता / त्यो ठाउँ"],
+["あちら","Achira","उता / उ त्यो ठाउँ"],
+["どちら","Dochira","कुनतिर / कहाँ"],
+["きょうしつ（教室）","Kyoushitsu","कक्षाकोठा"],
+["しょくどう（食堂）","Shokudou","भोजनालय"],
+["じむしょ（事務所）","Jimusho","कार्यालय"],
+["かいぎしつ（会議室）","Kaigishitsu","बैठक कोठा"],
+["うけつけ（受付）","Uketsuke","स्वागत कक्ष"],
+["ロビー","Robii","प्रतीक्षालय"],
+["へや（部屋）","Heya","कोठा"],
+["トイレ / おてあらい（お手洗い）","Toire / Otearai","शौचालय"],
+["かいだん（階段）","Kaidan","सिँढी"],
+["エレベーター","Erebeetaa","लिफ्ट"],
+["エスカレーター","Esukareetaa","चल्ने सिँढी"],
+["じどうはんばいき（自動販売機）","Jidouhanbaiki","स्वचालित सामान बेच्ने मेसिन"],
+["でんわ（電話）","Denwa","टेलिफोन"],
+["[お]くに（[お]国）","[O]kuni","देश"],
+["かいしゃ（会社）","Kaisha","कम्पनी"],
+["うち","Uchi","घर"],
+["くつ（靴）","Kutsu","जुत्ता"],
+["ネクタイ","Nekutai","टाई"],
+["ワイン","Wain","वाइन"],
+["うりば（売り場）","Uriba","बिक्री कक्ष"],
+["ちか（地下）","Chika","भूमिगत तला"],
+["〜かい / 〜がい（〜階）","〜kai / 〜gai","〜 तला"],
+["なんがい（何階）","Nangai","कति औँ तला"],
+["〜えん（〜円）","〜en","〜 येन"],
+["いくら","Ikura","कति पैसा"],
+["ひゃく（百）","Hyaku","एक सय"],
+["せん（千）","Sen","एक हजार"],
+["まん（万）","Man","दश हजार"],
+["すみません","Sumimasen","माफ गर्नुहोस्"],
+["どうも","Doumo","धन्यवाद / धेरै"],
+["いらっしゃいませ","Irasshaimase","स्वागत छ"],
+["[〜を]みせてください（見せてください）","[〜o] misete kudasai","[〜] देखाइदिनुहोस्"],
+["じゃ","Ja","त्यसो भए"],
+["[〜を]ください","[〜o] kudasai","[〜] दिनुहोस्"],
+["イタリア","Itaria","इटाली"],
+["スイス","Suisu","स्विट्जरल्यान्ड"],
+["フランス","Furansu","फ्रान्स"],
+["ジャカルタ","Jakaruta","जकार्ता"],
+["バンコク","Bankoku","बैंकक"],
+["ベルリン","Berurin","बर्लिन"],
+["新大阪","Shin-Osaka","शिन-ओसाका"]
+];
+
+function showLesson3(words) {
+  const area = document.getElementById("lesson3-words");
+  area.innerHTML = "";
+  words.forEach(word => {
+    area.innerHTML += `<div class="word-card"><p style="font-weight:600;line-height:1.8;color:#243b80;">${word[0]} - ${getEnglish(word[0])} - ${word[2]}</p></div>`;
+  });
+}
+
+function searchLesson3() {
+  const q = document.getElementById("lesson3-search").value.toLowerCase();
+  showLesson3(lesson3Words.filter(word =>
+    (word[0] + " " + getEnglish(word[0]) + " " + word[2]).toLowerCase().includes(q)
+  ));
+}
+
+showLesson3(lesson3Words);
+
+const lesson3Buttons = document.querySelectorAll("#lesson-menu button");
+if (lesson3Buttons[2]) {
+  lesson3Buttons[2].onclick = () => {
+    document.getElementById("lesson3-full").scrollIntoView({behavior:"smooth"});
+  };
+}
+ </script>
+  |
+<section id="lesson4-full" style="padding:20px;background:#f5f7ff;border-radius:12px;margin:20px 0;">
+  <h2>Lesson 4 – Vocabulary</h2>
+  <input type="text" id="lesson4-search" placeholder="Search Japanese / English / Nepali..." oninput="searchLesson4()" style="width:100%;padding:12px;margin-bottom:15px;box-sizing:border-box;border-radius:8px;border:1px solid #aaa;">
+  <div id="lesson4-words"></div>
+</section>
+
+<script>
+const lesson4Words = [
+["おきます（起きます）","Okimasu","उठ्नु / बिउँझनु"],
+["ねます（寝ます）","Nemasu","सुत्नु"],
+["はたらきます（働きます）","Hatarakimasu","काम गर्नु"],
+["やすみます（休みます）","Yasumimasu","आराम गर्नु / बिदा लिनु"],
+["べんきょうします（勉強します）","Benkyou shimasu","अध्ययन गर्नु"],
+["おわります（終わります）","Owarimasu","सकिनु"],
+["デパート","Depaato","डिपार्टमेन्ट स्टोर"],
+["ぎんこう（銀行）","Ginkou","बैंक"],
+["ゆうびんきょく（郵便局）","Yuubinkyoku","हुलाक कार्यालय"],
+["としょかん（図書館）","Toshokan","पुस्तकालय"],
+["びじゅつかん（美術館）","Bijutsukan","कला संग्रहालय"],
+["いま（今）","Ima","अहिले"],
+["〜じ（〜時）","〜ji","〜 बजे"],
+["〜ふん / 〜ぷん（〜分）","〜fun / 〜pun","〜 मिनेट"],
+["はん（半）","Han","आधा"],
+["なんじ（何時）","Nanji","कति बजे"],
+["なんぷん（何分）","Nanpun","कति मिनेट"],
+["ごぜん（午前）","Gozen","बिहान / पूर्वाह्न"],
+["ごご（午後）","Gogo","दिउँसो / अपराह्न"],
+["あさ（朝）","Asa","बिहान"],
+["ひる（昼）","Hiru","दिउँसो"],
+["ばん / よる（晩・夜）","Ban / Yoru","साँझ / रात"],
+["おととい","Ototoi","अस्ति"],
+["きのう","Kinou","हिजो"],
+["きょう","Kyou","आज"],
+["あした","Ashita","भोलि"],
+["あさって","Asatte","पर्सि"],
+["けさ","Kesa","आज बिहान"],
+["こんばん（今晩）","Konban","आज साँझ"],
+["やすみ（休み）","Yasumi","बिदा / आराम"],
+["ひるやすみ（昼休み）","Hiruyasumi","दिउँसोको विश्राम"],
+["しけん（試験）","Shiken","परीक्षा"],
+["かいぎ（会議）","Kaigi","बैठक"],
+["えいが（映画）","Eiga","चलचित्र"],
+["まいあさ（毎朝）","Maiasa","हरेक बिहान"],
+["まいばん（毎晩）","Maiban","हरेक साँझ"],
+["まいにち（毎日）","Mainichi","हरेक दिन"],
+["げつようび（月曜日）","Getsuyoubi","सोमबार"],
+["かようび（火曜日）","Kayoubi","मंगलबार"],
+["すいようび（水曜日）","Suiyoubi","बुधबार"],
+["もくようび（木曜日）","Mokuyoubi","बिहीबार"],
+["きんようび（金曜日）","Kinyoubi","शुक्रबार"],
+["どようび（土曜日）","Doyoubi","शनिबार"],
+["にちようび（日曜日）","Nichiyoubi","आइतबार"],
+["なんようび（何曜日）","Nanyoubi","कुन बार"],
+["〜から","〜kara","〜 देखि"],
+["〜まで","〜made","〜 सम्म"],
+["〜と〜","〜to〜","〜 र 〜"],
+["たいへんですね（大変ですね）","Taihen desu ne","गाह्रो रहेछ है"],
+["ばんごう（番号）","Bangou","नम्बर"],
+["なんばん（何番）","Nanban","कति नम्बर"],
+["そちら","Sochira","त्यहाँ / तपाईंको ठाउँ"],
+["ニューヨーク","Nyuu Yooku","न्यूयोर्क"],
+["ペキン","Pekin","बेइजिङ"],
+["ロサンゼルス","Rosanzerusu","लस एन्जलस"],
+["ロンドン","Rondon","लन्डन"],
+["あすか","Asuka","आसुका"],
+["アップル銀行","Appuru Ginkou","एप्पल बैंक"],
+["みどり図書館","Midori Toshokan","मिदोरी पुस्तकालय"],
+["やまと美術館","Yamato Bijutsukan","यामातो कला संग्रहालय"]
+];
+
+function showLesson4(words) {
+  const area = document.getElementById("lesson4-words");
+  area.innerHTML = "";
+  words.forEach(word => {
+    area.innerHTML += `<div class="word-card"><p style="font-weight:600;line-height:1.8;color:#243b80;">${word[0]} - ${getEnglish(word[0])} - ${word[2]}</p></div>`;
+  });
+}
+
+function searchLesson4() {
+  const q = document.getElementById("lesson4-search").value.toLowerCase();
+  showLesson4(lesson4Words.filter(word =>
+    (word[0] + " " + getEnglish(word[0]) + " " + word[2]).toLowerCase().includes(q)
+  ));
+}
+
+showLesson4(lesson4Words);
+
+const lesson4Buttons = document.querySelectorAll("#lesson-menu button");
+if (lesson4Buttons[3]) {
+  lesson4Buttons[3].onclick = () => {
+    document.getElementById("lesson4-full").scrollIntoView({behavior:"smooth"});
+  };
+}
+    </script>
+  |
+<section id="lesson5-full" style="padding:20px;background:#f5f7ff;border-radius:12px;margin:20px 0;">
+  <h2>Lesson 5 – Vocabulary</h2>
+  <input type="text" id="lesson5-search" placeholder="Search Japanese / English / Nepali..." oninput="searchLesson5()" style="width:100%;padding:12px;margin-bottom:15px;box-sizing:border-box;border-radius:8px;border:1px solid #aaa;">
+  <div id="lesson5-words"></div>
+</section>
+
+<script>
+const lesson5Words = [
+["いきます（行きます）","Ikimasu","जानु"],
+["きます（来ます）","Kimasu","आउनु"],
+["かえります（帰ります）","Kaerimasu","फर्कनु"],
+["がっこう（学校）","Gakkou","विद्यालय"],
+["スーパー","Suupaa","सुपरमार्केट"],
+["えき（駅）","Eki","रेलवे स्टेशन"],
+["ひこうき（飛行機）","Hikouki","हवाईजहाज"],
+["ふね（船）","Fune","जहाज"],
+["でんしゃ（電車）","Densha","रेल"],
+["ちかてつ（地下鉄）","Chikatetsu","भूमिगत रेल"],
+["しんかんせん（新幹線）","Shinkansen","बुलेट ट्रेन"],
+["バス","Basu","बस"],
+["タクシー","Takushii","ट्याक्सी"],
+["じてんしゃ（自転車）","Jitensha","साइकल"],
+["あるいて（歩いて）","Aruite","हिँडेर"],
+["ひと（人）","Hito","मानिस"],
+["ともだち（友達）","Tomodachi","साथी"],
+["かれ（彼）","Kare","ऊ (पुरुष)"],
+["かのじょ（彼女）","Kanojo","ऊ (महिला)"],
+["かぞく（家族）","Kazoku","परिवार"],
+["ひとりで（一人で）","Hitoride","एक्लै"],
+["せんしゅう（先週）","Senshuu","गत हप्ता"],
+["こんしゅう（今週）","Konshuu","यो हप्ता"],
+["らいしゅう（来週）","Raishuu","आउँदो हप्ता"],
+["せんげつ（先月）","Sengetsu","गत महिना"],
+["こんげつ（今月）","Kongetsu","यो महिना"],
+["らいげつ（来月）","Raigetsu","आउँदो महिना"],
+["きょねん（去年）","Kyonen","गत वर्ष"],
+["ことし","Kotoshi","यो वर्ष"],
+["らいねん（来年）","Rainen","आउँदो वर्ष"],
+["〜ねん（〜年）","〜nen","〜 वर्ष"],
+["なんねん（何年）","Nannen","कुन वर्ष / कति वर्ष"],
+["〜がつ（〜月）","〜gatsu","〜 महिना"],
+["なんがつ（何月）","Nangatsu","कुन महिना"],
+["ついたち（1日）","Tsuitachi","महिनाको १ गते"],
+["ふつか（2日）","Futsuka","महिनाको २ गते"],
+["みっか（3日）","Mikka","महिनाको ३ गते"],
+["よっか（4日）","Yokka","महिनाको ४ गते"],
+["いつか（5日）","Itsuka","महिनाको ५ गते"],
+["むいか（6日）","Muika","महिनाको ६ गते"],
+["なのか（7日）","Nanoka","महिनाको ७ गते"],
+["ようか（8日）","Youka","महिनाको ८ गते"],
+["ここのか（9日）","Kokonoka","महिनाको ९ गते"],
+["とおか（10日）","Tooka","महिनाको १० गते"],
+["じゅうよっか（14日）","Juuyokka","महिनाको १४ गते"],
+["はつか（20日）","Hatsuka","महिनाको २० गते"],
+["にじゅうよっか（24日）","Nijuuyokka","महिनाको २४ गते"],
+["〜にち（〜日）","〜nichi","〜 गते"],
+["なんにち（何日）","Nannichi","कति गते"],
+["いつ","Itsu","कहिले"],
+["たんじょうび（誕生日）","Tanjoubi","जन्मदिन"],
+["そうですね","Sou desu ne","हो नि / त्यस्तै हो"],
+["[どうも]ありがとうございました","[Doumo] arigatou gozaimashita","[धेरै] धन्यवाद"],
+["どういたしまして","Dou itashimashite","स्वागत छ / केही छैन"],
+["〜ばんせん（〜番線）","〜bansen","〜 नम्बर प्लेटफर्म"],
+["つぎの（次の）","Tsugi no","अर्को"],
+["ふつう（普通）","Futsuu","साधारण रेल"],
+["きゅうこう（急行）","Kyuukou","एक्सप्रेस रेल"],
+["とっきゅう（特急）","Tokkyuu","सुपर एक्सप्रेस रेल"],
+["甲子園","Koushien","कोशिएन"],
+["大阪城","Oosakajou","ओसाका क्यासल"]
+];
+
+function showLesson5(words) {
+  const area = document.getElementById("lesson5-words");
+  area.innerHTML = "";
+  words.forEach(word => {
+    area.innerHTML += `<div class="word-card"><p style="font-weight:600;line-height:1.8;color:#243b80;">${word[0]} - ${getEnglish(word[0])} - ${word[2]}</p></div>`;
+  });
+}
+
+function searchLesson5() {
+  const q = document.getElementById("lesson5-search").value.toLowerCase();
+  showLesson5(lesson5Words.filter(word =>
+    (word[0] + " " + getEnglish(word[0]) + " " + word[2]).toLowerCase().includes(q)
+  ));
+}
+
+showLesson5(lesson5Words);
+
+const lesson5Buttons = document.querySelectorAll("#lesson-menu button");
+if (lesson5Buttons[4]) {
+  lesson5Buttons[4].onclick = () => {
+    document.getElementById("lesson5-full").scrollIntoView({behavior:"smooth"});
+  };
+}
+</script>
+|<style>
+#vocab610{padding:20px;background:#f5f7ff;border-radius:15px;margin:20px 0;font-family:Arial}
+#vocab610 h2{text-align:center;color:#253b80}
+#vocab610 input{width:100%;padding:13px;border:1px solid #bbb;border-radius:9px;margin:12px 0;box-sizing:border-box}
+#vocab610 .lesson{background:white;padding:14px;margin:15px 0;border-radius:12px}
+#vocab610 .word{padding:12px;border-bottom:1px solid #eee}
+#vocab610 .jp{font-size:20px;font-weight:bold;color:#253b80}
+#vocab610 .meaning{margin-top:5px}
+#vocab610 button{padding:9px 13px;margin:4px;border:0;border-radius:7px;background:#253b80;color:white}
+</style>
+
+<section id="vocab610">
+<h2>📚 Minna no Nihongo Vocabulary</h2>
+<h3>Lesson 6–10 | Japanese – English – Nepali</h3>
+
+<input id="search610" placeholder="Search Japanese, English or Nepali...">
+
+<div id="lesson610buttons"></div>
+<div id="lesson610words"></div>
+</section>
+
+<script>
+const vocabulary610 = {
+6: [
+["たべます（食べます）","tabemasu","eat","खानु"],
+["のみます（飲みます）","nomimasu","drink","पिउनु"],
+["すいます [たばこを〜]（吸います）","suimasu","smoke a cigarette","चुरोट तान्नु"],
+["みます（見ます）","mimasu","see, look at, watch","हेर्नु"],
+["ききます（聞きます）","kikimasu","hear, listen","सुन्नु"],
+["よみます（読みます）","yomimasu","read","पढ्नु"],
+["かきます（書きます）","kakimasu","write","लेख्नु"],
+["かいます（買います）","kaimasu","buy","किन्नु"],
+["とります [しゃしんを〜]（撮ります）","torimasu","take a photograph","फोटो खिच्नु"],
+["します","shimasu","do, play","गर्नु"],
+["あいます [ともだちに〜]（会います）","aimasu","meet a friend","साथीलाई भेट्नु"],
+["ごはん","gohan","meal, cooked rice","खाना"],
+["あさごはん（朝ごはん）","asagohan","breakfast","बिहानको खाना, नास्ता"],
+["ひるごはん（昼ごはん）","hirugohan","lunch","दिउँसोको खाना"],
+["ばんごはん（晩ごはん）","bangohan","supper, dinner","बेलुकाको खाना"],
+["パン","pan","bread","पाउरोटी, रोटी"],
+["たまご（卵）","tamago","egg","अण्डा"],
+["にく（肉）","niku","meat","मासु"],
+["さかな（魚）","sakana","fish","माछा"],
+["やさい（野菜）","yasai","vegetable","तरकारी"],
+["くだもの（果物）","kudamono","fruit","फलफूल"],
+["みず（水）","mizu","water","पानी"],
+["おちゃ（お茶）","ocha","tea, green tea","चिया"],
+["こうちゃ（紅茶）","kocha","black tea","कालो चिया"],
+["ぎゅうにゅう（牛乳）","gyunyu","milk","दूध"],
+["ジュース","jusu","juice","जुस"],
+["ビール","biru","beer","बियर"],
+["[お]さけ（[お]酒）","[o]sake","alcohol, Japanese rice wine","रक्सी"],
+["たばこ","tabako","tobacco, cigarette","चुरोट"],
+["てがみ（手紙）","tegami","letter","चिठी"],
+["レポート","repo-to","report","रिपोर्ट, प्रतिवेदन"],
+["しゃしん（写真）","shashin","photograph","फोटो, तस्बिर"],
+["ビデオ","bideo","video","भिडियो"],
+["みせ（店）","mise","shop, store","पसल"],
+["にわ（庭）","niwa","garden","बगैँचा"],
+["しゅくだい（宿題）","shukudai","homework","गृहकार्य"],
+["テニス","tenisu","tennis","टेनिस"],
+["サッカー","sakka","soccer, football","फुटबल"],
+["[お]はなみ（[お]花見）","[o]hanami","cherry-blossom viewing","चेरी फूल हेर्ने काम"],
+["なに（何）","nani","what","के"],
+["いっしょに","isshoni","together","सँगै"],
+["ちょっと","chotto","a little while, a little bit","थोरै समयको लागि"],
+["いつも","itsumo","always, usually","सधैँ"],
+["ときどき（時々）","tokidoki","sometimes","कहिलेकाहीँ"],
+["それから","sorekara","after that, and then","त्यसपछि"],
+["ええ","ee","yes","अँ, ए"],
+["いいですね","ii desu ne","that's good","राम्रो छ है, ठिक छ है"],
+["わかりました","wakarimashita","I see, understood","बुझेँ"],
+["なんですか（何ですか）","nan desu ka","yes? what is it?","के हो?"],
+["じゃ、また [あした]","ja, mata [ashita]","see you [tomorrow]","ल फेरि भेटौँला [भोलि]"],
+["メキシコ","mekishiko","Mexico","मेक्सिको"],
+["大阪デパート / つるや / フランス屋 / 毎日屋","Osaka Depato / Tsuruya / Furansuya / Mainichiya","Fictitious shops","काल्पनिक पसलहरू"]
+],
+7: [
+["きります（切ります）","kirimasu","cut, slice","काट्नु"],
+["おくります（送ります）","okurimasu","send","पठाउनु"],
+["あげます","agemasu","give","दिनु"],
+["もらいます","moraimasu","receive","पाउनु"],
+["かします（貸します）","kashimasu","lend","सापटी दिनु"],
+["かります（借ります）","karimasu","borrow","सापटी लिनु"],
+["おしえます（教えます）","oshiemasu","teach","सिकाउनु"],
+["ならいます（習います）","naraimasu","learn","सिक्नु"],
+["かけます [でんわを〜]","kakemasu","make a telephone call","फोन गर्नु"],
+["て（手）","te","hand, arm","हात"],
+["はし","hashi","chopsticks","चपस्टिक"],
+["スプーン","supun","spoon","चम्चा"],
+["ナイフ","naifu","knife","चक्कु"],
+["フォーク","foku","fork","काँटा चम्चा"],
+["はさみ","hasami","scissors","कैंची"],
+["パソコン","pasokon","personal computer","कम्प्युटर"],
+["ケータイ","ketai","mobile phone","मोबाइल"],
+["メール","meru","e-mail","इमेल"],
+["ねんがじょう（年賀状）","nengajo","New Year's greeting card","नयाँ वर्षको शुभकामना कार्ड"],
+["パンチ","panchi","punch","पन्चिङ मेसिन"],
+["ホッチキス","hotchikisu","stapler","स्टेपलर"],
+["セロテープ","serotepu","Scotch tape, clear tape","पानी टेप"],
+["けしゴム（消しゴム）","keshigomu","eraser","इरेजर"],
+["かみ（紙）","kami","paper","कागज"],
+["はな（花）","hana","flower, blossom","फूल"],
+["シャツ","shatsu","shirt","सर्ट"],
+["プレゼント","purezento","present, gift","उपहार"],
+["にもつ（荷物）","nimotsu","luggage, parcel","सामान"],
+["おかね（お金）","okane","money","पैसा"],
+["きっぷ（切符）","kippu","ticket","टिकट"],
+["クリスマス","kurisumasu","Christmas","क्रिसमस"]
+],
+8: [
+["ハンサム[な]","hansamu","handsome","सुन्दर"],
+["きれい[な]","kirei","beautiful, clean","सुन्दर, सफा"],
+["しずか[な]（静か[な]）","shizuka","quiet","शान्त"],
+["にぎやか[な]","nigiyaka","lively","रमाइलो, चहलपहल भएको"],
+["ゆうめい[な]（有名[な]）","yumei","famous","प्रख्यात"],
+["しんせつ[な]（親切[な]）","shinsetsu","kind, helpful","दयालु, सहयोगी"],
+["げんき[な]（元気[な]）","genki","healthy, energetic","स्वस्थ, सञ्चै"],
+["ひま[な]（暇[な]）","hima","free time","फुर्सद"],
+["べんり[な]（便利[な]）","benri","convenient","सुविधाजनक"],
+["すてき[な]","suteki","fine, nice, wonderful","राम्रो"],
+["おおきい（大きい）","ookii","big, large","ठूलो"],
+["ちいさい（小さい）","chiisai","small, little","सानो"],
+["あたらしい（新しい）","atarashii","new, fresh","नयाँ"],
+["ふるい（古い）","furui","old things","पुरानो"],
+["いい（よい）","ii (yoi)","good","राम्रो, असल"],
+["わるい（悪い）","warui","bad","खराब"],
+["あつい（暑い・熱い）","atsui","hot","गर्मी / तातो"],
+["さむい（寒い）","samui","cold weather","जाडो"],
+["つめたい（冷たい）","tsumetai","cold to touch","चिसो"],
+["むずかしい（難しい）","muzukashii","difficult","गाह्रो"],
+["やさしい（易しい）","yasashii","easy","सजिलो"],
+["たかい（高い）","takai","expensive, tall, high","महँगो, अग्लो"],
+["やすい（安い）","yasui","inexpensive, cheap","सस्तो"],
+["ひくい（低い）","hikui","low","होचो"],
+["おもしろい","omoshiroi","interesting","चाखलाग्दो"],
+["おいしい","oishii","delicious, tasty","मिठो, स्वादिलो"],
+["いそがしい（忙しい）","isogashii","busy","व्यस्त"],
+["たのしい（楽しい）","tanoshii","enjoyable","रमाइलो"],
+["しろい（白い）","shiroi","white","सेतो"],
+["くろい（黒い）","kuroi","black","कालो"],
+["あかい（赤い）","akai","red","रातो"],
+["あおい（青い）","aoi","blue","निलो"],
+["さくら（桜）","sakura","cherry blossom","चेरी फूल"],
+["やま（山）","yama","mountain","पहाड, हिमाल"],
+["まち（町）","machi","town, city","शहर"],
+["たべもの（食べ物）","tabemono","food","खाने कुरा"],
+["ちち（父）","chichi","my father","बुबा (आफ्नो)"],
+["はは（母）","haha","my mother","आमा (आफ्नो)"],
+["おとうさん（お父さん）","otousan","someone else's father","बुबा (अरूको)"],
+["おかあさん（お母さん）","okaasan","someone else's mother","आमा (अरूको)"],
+["もう","mou","already","पहिले नै"],
+["まだ","mada","not yet","अझै"],
+["これから","korekara","from now on, soon","अब"],
+["[〜、] すてきですね","[~] suteki desu ne","what a nice [~]!","कति राम्रो [~] है!"],
+["いらっしゃい","irasshai","welcome","स्वागतम्"],
+["どうぞ おあがり ください","douzo oagari kudasai","do come in","कृपया भित्र आउनुहोस्"],
+["しつれいします（失礼します）","shitsurei shimasu","may I enter?","भित्र आउन मिल्छ?"],
+["[〜は] いかがですか","[~wa] ikaga desu ka","would you like [~]?","केही लिनुहुन्छ?"],
+["いただきます","itadakimasu","thank you before eating","खानुअघि धन्यवाद"],
+["ごちそうさま[でした]","gochisousama [deshita]","that was delicious","मिठो खानाको लागि धन्यवाद"],
+["スペイン","supein","Spain","स्पेन"]
+],
+9: [
+["わかります","wakarimasu","understand","बुझ्नु"],
+["あります","arimasu","have, exist (inanimate)","हुनु (निर्जीव)"],
+["すき[な]（好き[な]）","suki","like","मन पर्नु"],
+["きらい[な]（嫌い[な]）","kirai","dislike","मन नपर्नु"],
+["じょうず[な]（上手[な]）","jouzu","good at","सिपालु"],
+["へた[な]（下手[な]）","heta","poor at","कमजोर, नजान्ने"],
+["のみもの（飲み物）","nomimono","drinks","पिउने कुरा"],
+["りょうり（料理）","ryouri","dish, cooking","खाना, परिकार"],
+["スポーツ","supotsu","sport","खेल"],
+["やきゅう（野球）","yakyuu","baseball","बेसबल"],
+["ダンス","dansu","dance","नृत्य"],
+["りょこう（旅行）","ryokou","trip, tour","भ्रमण"],
+["おんがく（音楽）","ongaku","music","संगीत"],
+["うた（歌）","uta","song","गीत"],
+["クラシック","kurashikku","classical music","शास्त्रीय संगीत"],
+["ジャズ","jazu","jazz","ज्याज"],
+["コンサート","konsaato","concert","कन्सर्ट"],
+["カラオケ","karaoke","karaoke","कराओके"],
+["かぶき（歌舞伎）","kabuki","Kabuki traditional drama","काबुकी नाटक"],
+["え（絵）","e","picture, drawing","चित्र"],
+["じ（字）","ji","letter, character","अक्षर"],
+["かんじ（漢字）","kanji","kanji","कान्जी लिपि"],
+["ひらがな","hiragana","hiragana","हिरागाना लिपि"],
+["かたかな","katakana","katakana","काताकाना लिपि"],
+["ローマじ（ローマ字）","roomaji","Roman alphabet","रोमन वर्णमाला"],
+["こまかい おかね（細かい お金）","komakai okane","small change","खुद्रा पैसा"],
+["チケット","chiketto","ticket","टिकट"],
+["じかん（時間）","jikan","time","समय"],
+["ようじ（用事）","youji","errand, something to do","काम"],
+["やくそく（約束）","yakusoku","appointment, promise","वाचा, बाचा"],
+["ところ（所）","tokoro","place","ठाउँ"],
+["りょう（寮）","ryou","dormitory","छात्रावास"],
+["レストラン","resutoran","restaurant","रेस्टुरेन्ट"],
+["せいかつ（生活）","seikatsu","life","जीवनस्तर"],
+["[お]しごと（[お]仕事）","[o]shigoto","work, job","काम"],
+["どう","dou","how","कस्तो"],
+["どんな 〜","donna","what kind of","कस्तो प्रकारको"],
+["とても","totemo","very","एकदम"],
+["あまり","amari","not so (with negative)","त्यति (नकारात्मकमा)"],
+["そして","soshite","and","र, अनि"],
+["〜が、〜","~ga, ~","but","~, तर ~"],
+["おげんきですか（お元気ですか）","ogenki desu ka","how are you?","सञ्चै हुनुहुन्छ?"],
+["そうですね","sou desu ne","well, let me see","हो है"],
+["[〜、] もう いっぱい いかがですか","[~] mou ippai ikaga desu ka","won't you have another cup?","अझै एक कप लिनुहुन्छ?"],
+["[いいえ、] けっこうです","[iie,] kekkou desu","no, thank you","अहँ, पुग्यो"],
+["もう 〜です[ね]","mou ~ desu [ne]","it's already ~","ए, भइसक्यो"],
+["そろそろ しつれいします","sorosoro shitsurei shimasu","it's time I was going","ल अब म जान्छु"],
+["いいえ","iie","not at all","पर्दैन"],
+["また いらっしゃって ください","mata irasshatte kudasai","please come again","फेरि आउनुहोला"],
+["シャンハイ","shanhai","Shanghai","साङ्घाई"],
+["金閣寺","kinkakuji","Kinkakuji Temple","किन्काकुजी मन्दिर"],
+["奈良公園","nara kouen","Nara Park","नारा पार्क"],
+["富士山","fujisan","Mount Fuji","फुजी हिमाल"],
+["「七人の侍」","shichinin no samurai","Seven Samurai movie","सातजना सामुराई चलचित्र"]
+],
+10: [
+["あります","arimasu","exist, be (inanimate)","हुनु (निर्जीव)"],
+["います","imasu","exist, be (animate)","हुनु (सजीव)"],
+["いろいろ[な]","iroiro","various","विभिन्न"],
+["おとこの ひと（男の人）","otoko no hito","man","पुरुष, मान्छे"],
+["おんなの ひと（女の人）","onna no hito","woman","महिला"],
+["おとこの こ（男の子）","otoko no ko","boy","केटा बच्चा"],
+["おんなの こ（女の子）","onna no ko","girl","केटी बच्चा"],
+["いぬ（犬）","inu","dog","कुकुर"],
+["ねこ（猫）","neko","cat","बिरालो"],
+["パンダ","panda","panda","पान्डा"],
+["ぞう（象）","zou","elephant","हात्ती"],
+["き（木）","ki","tree, wood","रूख"],
+["もの（物）","mono","thing","चिज, वस्तु"],
+["でんち（電池）","denchi","battery","ब्याट्री"],
+["はこ（箱）","hako","box","बाकस"],
+["スイッチ","suitchi","switch","स्विच"],
+["れいぞうこ（冷蔵庫）","reizouko","refrigerator","फ्रिज"],
+["テーブル","teeburu","table","टेबल"],
+["ベッド","beddo","bed","पलङ"],
+["たな（棚）","tana","shelf","र्‍याक"],
+["ドア","doa","door","ढोका"],
+["まど（窓）","mado","window","झ्याल"],
+["ポスト","posuto","postbox, mailbox","हुलाक बाकस"],
+["ビル","biru","building","भवन"],
+["ATM","eetiiemu","ATM","एटीएम"],
+["コンビニ","konbini","convenience store","सुविधा स्टोर"],
+["こうえん（公園）","kouen","park","पार्क"],
+["きっさてん（喫茶店）","kissaten","café, coffee shop","क्याफे"],
+["〜や（〜屋）","~ya","shop, store","~ पसल"],
+["のりば（乗り場）","noriba","boarding place","चढ्ने ठाउँ"],
+["けん（県）","ken","prefecture","प्रान्त"],
+["うえ（上）","ue","on, above, over","माथि"],
+["した（下）","shita","under, below, beneath","तल"],
+["まえ（前）","mae","front, before","अगाडि"],
+["うしろ（後ろ）","ushiro","back, behind","पछाडि"],
+["みぎ（右）","migi","right side","दायाँ"],
+["ひだり（左）","hidari","left side","बायाँ"],
+["なか（中）","naka","in, inside","भित्र"],
+["そと（外）","soto","outside","बाहिर"],
+["となり（隣）","tonari","next, next door","छेउमा, सँगै"],
+["ちかく（近く）","chikaku","near, vicinity","नजिक"],
+["あいだ（間）","aida","between, among","बीचमा"],
+["〜や 〜[など]","~ya ~ [nado]","~, ~, and so on","~ र ~ आदि"],
+["[どうも] すみません","[doumo] sumimasen","thank you, apology","धन्यवाद / माफ गर्नुहोस्"],
+["ナンプラー","nanpuraa","nam pla, Thai fish sauce","नाम्प्ला"],
+["コーナー","koonaa","corner, section","कुना"],
+["いちばん した（いちばん 下）","ichiban shita","the bottom","सबैभन्दा तल"],
+["東京ディズニーランド","toukyou dizunii rando","Tokyo Disneyland","टोक्यो डिज्नील्यान्ड"],
+["アジアストア","ajia sutoa","fictitious supermarket","काल्पनिक सुपरमार्केट"],
+["アルバイト","arubaito","part-time job","पार्ट-टाइम काम"],
+["ごしゅじん（ご主人）","goshujin","someone else's husband","श्रीमान् (अरूको)"],
+["おっと / しゅじん（夫 / 主人）","otto / shujin","my husband","श्रीमान् (आफ्नो)"],
+["おくさん（奥さん）","okusan","someone else's wife","श्रीमती (अरूको)"],
+["つま / かない（妻 / 家内）","tsuma / kanai","my wife","श्रीमती (आफ्नी)"],
+["こども（子ども）","kodomo","child","बच्चा"],
+["よく","yoku","well, much","राम्ररी, धेरै"],
+["だいたい","daitai","mostly, roughly","लगभग"],
+["たくさん","takusan","many, much","धेरै"],
+["すこし（少し）","sukoshi","a little, a few","थोरै"],
+["ぜんぜん（全然）","zenzen","not at all (with negatives)","बिल्कुलै"],
+["はやく（早く・速く）","hayaku","early, quickly, fast","छिटो, चाँडै"],
+["〜から","~kara","because","किनभने ~"],
+["どうして / なぜ","doushite / naze","why","किन"],
+["かして ください（貸してください）","kashite kudasai","please lend it to me","सापटी दिनुहोस्"],
+["いいですよ","ii desu yo","sure, certainly","हुन्छ"],
+["ざんねんです[が]（残念です[が]）","zannen desu [ga]","I'm sorry, unfortunately","दुःख लाग्यो"],
+["ああ","aa","oh","ए, आ"],
+["いっしょに いかがですか","issho ni ikaga desu ka","won't you join me?","सँगै जाने कि?"],
+["[〜は] ちょっと……","[~wa] chotto","[~] is a bit difficult, polite refusal","अलि गाह्रो छ"],
+["だめですか","dame desu ka","so you can't come?","हुँदैन र?"],
+["また こんど おねがいします（また 今度 お願いします）","mata kondo onegaishimasu","please ask me again next time","अर्कोपटक फेरि अनुरोध गर्छु"]
+]
+};
+
+const container610 = document.getElementById("lesson610words");
+const buttons610 = document.getElementById("lesson610buttons");
+const search610 = document.getElementById("search610");
+
+function render610(filter=""){
+ container610.innerHTML="";
+ Object.keys(vocabulary610).forEach(number=>{
+  const words=vocabulary610[number].filter(w=>
+   (w[0] + " " + w[2] + " " + w[3]).toLowerCase().includes(filter.toLowerCase())
+  );
+  if(!words.length)return;
+  const section=document.createElement("div");
+  section.className="lesson";
+  section.id="vocab-lesson-"+number;
+  section.innerHTML="<h3>📖 LESSON "+number+" ("+words.length+" words)</h3>";
+  words.forEach(w=>{
+   const item=document.createElement("div");
+   item.className="word";
+   item.innerHTML = '<div class="jp" style="font-size:16px;line-height:1.8">'+w[0]+' - '+w[2]+' - '+w[3]+'</div>';
+   section.appendChild(item);
+  });
+  container610.appendChild(section);
+ });
+}
+
+for(let i=6;i<=10;i++){
+ const b=document.createElement("button");
+ b.textContent="Lesson "+i;
+ b.onclick=()=>{
+  const target=document.getElementById("vocab-lesson-"+i);
+  if(target)target.scrollIntoView({behavior:"smooth"});
+ };
+ buttons610.appendChild(b);
+}
+
+search610.addEventListener("input",e=>render610(e.target.value));
+render610();
+</script>
+  <script>
+const lessonButtons610 = document.querySelectorAll("#lesson-menu button");
+
+lessonButtons610.forEach((button, index) => {
+  if (index >= 5 && index <= 9) {
+    button.onclick = () => {
+      document.getElementById("vocab610").scrollIntoView({
+        behavior: "smooth"
+      });
+    };
+  }
+});
+  </script>
+  |
+<style>
+#vocab1115{max-width:1000px;margin:20px auto;padding:15px;background:#f3f6ff;border-radius:12px}
+#vocab1115 h2{text-align:center;color:#183b70}
+#search1115{width:100%;padding:12px;box-sizing:border-box;border:1px solid #aaa;border-radius:8px;font-size:16px}
+.v1115-title{background:#dce8ff;padding:10px;border-radius:8px;margin-top:20px}
+.v1115-card{background:white;padding:12px;margin:9px 0;border-radius:9px;box-shadow:0 2px 5px #ddd}
+.v1115-card b{font-size:19px;color:#183b70}
+.v1115-card p{margin:5px 0}
+</style>
+<section id="vocab1115">
+<h2>Lessons 11–15 Vocabulary</h2>
+<p style="text-align:center">Japanese • English • नेपाली अर्थ</p>
+<input id="search1115" placeholder="Search Japanese, English or Nepali...">
+<div id="list1115"></div>
+</section>
+<script>
+const words1115 = [
+["Lesson 11",[
+["います [こどもが〜]","imasu [kodomo ga]","हुनु (बच्चा हुनु)"],
+["います [にほんに〜]","imasu [Nihon ni]","बस्नु / हुनु (जापानमा)"],
+["かかります","kakarimasu","लाग्नु (समय वा पैसा)"],
+["やすみます [かいしゃを〜]","yasumimasu [kaisha o]","बिदा लिनु"],
+["ひとつ","hitotsu","१ (वस्तु गन्दा)"],
+["ふたつ","futatsu","२"],["みっつ","mittsu","३"],["よっつ","yottsu","४"],["いつつ","itsutsu","५"],["むっつ","muttsu","६"],["ななつ","nanatsu","७"],["やっつ","yattsu","८"],["ここのつ","kokonotsu","९"],["とお","too","१०"],
+["いくつ","ikutsu","कति वटा?"],["ひとり","hitori","एक जना"],["ふたり","futari","दुई जना"],["〜にん","~nin","~ जना"],["〜だい","~dai","~ थान (मेसिन, गाडी आदि)"],["〜まい","~mai","~ पाना / टिकट आदि"],["〜かい","~kai","~ पटक / चोटी"],["りんご","ringo","स्याउ"],["みかん","mikan","सुन्तला"],["サンドイッチ","sandoicchi","स्यान्डविच"],["カレー[ライス]","karee [raisu]","भात-तरकारी / करी"],["アイスクリーム","aisukuriimu","आइसक्रिम"],["きって","kitte","हुलाक टिकट"],["はがき","hagaki","पोस्टकार्ड"],["ふうとう","fuutou","खाम"],["りょうしん","ryoushin","आमाबुबा"],["きょうだい","kyoudai","दाजुभाइ र दिदीबहिनी"],["あに","ani","दाजु (आफ्नो)"],["おにいさん","oniisan","दाजु (अरूको)"],["あね","ane","दिदी (आफ्नो)"],["おねえさん","oneesan","दिदी (अरूको)"],["おとうと","otouto","भाइ (आफ्नो)"],["おとうとさん","otoutosan","भाइ (अरूको)"],["いもうと","imouto","बहिनी (आफ्नो)"],["いもうとさん","imoutosan","बहिनी (अरूको)"],["がいこく","gaikoku","विदेश"],["りゅうがくせい","ryuugakusei","विदेशी विद्यार्थी"],["クラス","kurasu","कक्षा"],["〜じかん","~jikan","~ घण्टा"],["〜しゅうかん","~shuukan","~ हप्ता"],["〜かげつ","~kagetsu","~ महिना"],["〜ねん","~nen","~ वर्ष / साल"],["〜ぐらい","~gurai","लगभग ~"],["どのくらい","dono kurai","कति समय?"],["ぜんぶで","zenbu de","जम्मा / कुल मिलाएर"],["みんな","minna","सबै जना"],["〜だけ","~dake","~ मात्र"],["かしこまりました","kashikomarimashita","हस्, बुझेँ (आदरार्थी)"],["いい [お]てんきですね","ii [o]tenki desu ne","राम्रो मौसम छ है"],["おでかけですか","odekake desu ka","बाहिर निस्कँदै हुनुहुन्छ?"],["ちょっと 〜まで","chotto ~made","एकछिन ~ सम्म"],["いってらっしゃい","itterasshai","गएर आउनुहोस्"],["いってきます","ittekimasu","गएर आउँछु"],["ふなびん","funabin","समुद्री हुलाक"],["こうくうびん","koukuubin","हवाई हुलाक"],["おねがいします","onegaishimasu","कृपया"],["オーストラリア","Oosutoraria","अस्ट्रेलिया"]
+]],
+["Lesson 12",[
+["かんたん[な]","kantan [na]","सजिलो, सरल"],["ちかい","chikai","नजिक"],["とおい","tooi","टाढा"],["はやい","hayai","छिटो / चाँडो"],["おそい","osoi","ढिलो"],["おおい [ひとが〜]","ooi [hito ga]","धेरै [मान्छे]"],["すくない [ひとが〜]","sukunai [hito ga]","थोरै [मान्छे]"],["あたたかい","atatakai","न्यानो"],["すずしい","suzushii","शीतल"],["あまい","amai","गुलियो"],["からい","karai","पिरो"],["おもい","omoi","गह्रौँ"],["かるい","karui","हलुका"],["いい [コーヒーが〜]","ii [koohii ga]","[कफी] मन पर्नु / राम्रो लाग्नु"],["きせつ","kisetsu","ऋतु"],["はる","haru","वसन्त ऋतु"],["なつ","natsu","ग्रीष्म ऋतु"],["あき","aki","शरद ऋतु"],["ふゆ","fuyu","जाडो याम / हिउँद"],["てんき","tenki","मौसम"],["あめ","ame","वर्षा / पानी"],["ゆき","yuki","हिउँ"],["くもり","kumori","बादल लागेको"],["ホテル","hoteru","होटल"],["くうこう","kuukou","विमानस्थल / एयरपोर्ट"],["うみ","umi","समुद्र"],["せかい","sekai","संसार"],["パーティー","paatii","पार्टी / भोज"],["[お]まつり","[o]matsuri","चाड / जात्रा"]
+]],
+["Lesson 13",[
+["あそびます","asobimasu","खेल्नु, डुल्नु"],["およぎます","oyogimasu","पौडिनु"],["むかえます","mukaemasu","लिन जानु, स्वागत गर्नु"],["つかれます","tsukaremasu","थाक्नु"],["けっこんします","kekkon shimasu","विवाह गर्नु"],["かいものします","kaimono shimasu","किनमेल गर्नु"],["しょくじします","shokuji shimasu","खाना खानु"],["さんぽします [こうえんを〜]","sanpo shimasu [kouen o]","घुम्न जानु / हिँड्नु"],["たいへん[な]","taihen [na]","गाह्रो, कठिन"],["ほしい","hoshii","चाहिनु / आवश्यक हुनु"],["ひろい","hiroi","फराकिलो"],["せまい","semai","साँघुरो"],["プール","puuru","स्विमिङ पुल"],["かわ","kawa","नदी"],["びじゅつ","bijutsu","ललितकला"],["つり","tsuri","माछा मार्नु"],["スキー","sukii","स्की गर्नु / हिउँमा चिप्लिनु"],["しゅうまつ","shuumatsu","सप्ताहन्त"],["[お]しょうがつ","[o]shougatsu","नयाँ वर्षको दिन"],["〜ごろ","~goro","~ तिर (समय)"],["なにか","nanika","केही चिज"],["どこか","dokoka","कतै"],["すきやき","sukiyaki","सुकियाकी (गाईको मासुको परिकार)"],["さしみ","sashimi","सासिमी (काँचो माछा)"],["[お]すし","[o]sushi","सुसी"],["てんぷら","tenpura","टेम्पुरा"],["ぶたにく","butaniku","सुँगुरको मासु"],["とりにく","toriniku","कुखुराको मासु"],["ぎゅうにく","gyuuniku","गाईको मासु"],["レモン","remon","कागती"],["いけばな","ikebana","इकेबाना (फूल सजाउने कला)"],["もみじ","momiji","शरदका राता पातहरू"],["どちら","dochira","कुन चाहिँ? (दुईमध्ये)"],["どちらも","dochira mo","दुवै"],["いちばん","ichiban","सबैभन्दा"],["ずっと","zutto","धेरै नै"],["はじめて","hajimete","पहिलोपटक"],["ただいま","tadaima","म आइपुगेँ"],["おかえりなさい","okaerinasai","स्वागत छ (घर फर्किँदा)"],["わあ、すごい ひとですね","waa, sugoi hito desu ne","वा, कति धेरै मान्छे!"],["つかれました","tsukaremashita","म थाकेँ"],["祇園祭","Gion Matsuri","गिओन चाड"],["ホンコン","Honkon","हङकङ"],["シンガポール","Shingapooru","सिंगापुर"],["ABC ストア / ジャパン","ABC Sutoa / Japan","काल्पनिक सुपर मार्केटहरू"]
+]],
+["Lesson 14",[
+["つけます","tsukemasu","बाल्नु (बत्ती आदि)"],["けします","keshimasu","निभाउनु"],["あけます","akemasu","खोल्नु"],["しめます","shimemasu","बन्द गर्नु"],["いそぎます","isogimasu","हतार गर्नु"],["まちます","machimasu","पर्खनु"],["もちます","mochimasu","बोक्नु"],["とります","torimasu","लिनु / पास गर्नु"],["てつだいます","tetsudaimasu","मद्दत गर्नु"],["よびます","yobimasu","बोलाउनु"],["はなします","hanashimasu","बोल्नु, कुरा गर्नु"],["つかいます","tsukaimasu","प्रयोग गर्नु"],["とめます","tomemasu","रोक्नु"],["みせます","misemasu","देखाउनु"],["おしえます [じゅうしょを〜]","oshiemasu [juusho o]","बताउनु / सिकाउनु"],["すわります","suwarimasu","बस्नु"],["たちます","tachimasu","उभिनु"],["はいります [きっさてんに〜]","hairimasu [kissaten ni]","पस्नु / प्रवेश गर्नु"],["でます [きっさてんを〜]","demasu [kissaten o]","बाहिर निस्कनु"],["ふります [あめが〜]","furimasu [ame ga]","पानी पर्नु"],["コピーします","kopii shimasu","कपी गर्नु"],["でんき","denki","बिजुली, बत्ती"],["エアコン","eakon","एयर कन्डिसनर"],["パスポート","pasupooto","राहदानी"],["なまえ","namae","नाम"],["じゅうしょ","juusho","ठेगाना"],["ちず","chizu","नक्सा"],["しお","shio","नुन"],["さとう","satou","चिनी"],["のどが かわきます","nodo ga kawakimasu","प्यास लाग्नु"],["おなかが すきます","onaka ga sukimashimasu","भोक लाग्नु"],["そう しましょう","sou shimashou","त्यसै गरौँ"],["ご注文は？","gochuumon wa?","के लिनुहुन्छ? (अर्डर)"],["ていしょく","teishoku","सेट भोजन"],["ぎゅうどん","gyuudon","गाईको मासु राखिएको भात"],["[しょうしょう] おまち ください","[shoushou] omachi kudasai","कृपया एकछिन पर्खनुहोस्"],["〜で ございます","~de gozaimasu","हो (आदरार्थी)"],["べつべつに","betsubetsu ni","छुट्टाछुट्टै"],["アキックス / おはようテレビ","Akikkusu / Ohayou Terebi","काल्पनिक कम्पनी / टिभी कार्यक्रम"]
+]],
+["Lesson 15",[
+["おきます","okimasu","राख्नु"],["つくります","tsukurimasu","बनाउनु, उत्पादन गर्नु"],["うります","urimasu","बेच्नु"],["しります","shirimasu","थाहा हुनु"],["すみます","sumimasu","बस्नु"],["けんきゅうします","kenkyuu shimasu","अनुसन्धान गर्नु"],["しりょう","shiryou","सामग्री, तथ्याङ्क"],["カタログ","katarogu","सूची"],["じこくひょう","jikokuhyou","समय तालिका"],["ふく","fuku","कपडा, लुगा"],["せいひん","seihin","उत्पादनहरू"],["ソフト","sofuto","सफ्टवेयर"],["でんしじしょ","denshi jisho","विद्युतीय शब्दकोश"],["けいざい","keizai","अर्थशास्त्र"],["しやくしょ","shiyakusho","नगरपालिका"],["こうこう","koukou","उच्च माध्यमिक विद्यालय"],["はいしゃ","haisha","दाँतको डाक्टर"],["どくしん","dokushin","अविवाहित"],["すみません","sumimasen","माफ गर्नुहोला"],["みなさん","minasan","सबै जना"],["おもいだします","omoidasimasu","सम्झना आउनु"],["いらっしゃいます","irasshaimasu","हुनुहुन्छ (आदरार्थी)"],["もんだい","mondai","प्रश्न, समस्या"],["こたえ","kotae","उत्तर"],["よみかた","yomikata","पढ्ने तरिका"],["〜かた","~kata","~ गर्ने तरिका"],["まっすぐ","massugu","सिधा"],["ゆっくり","yukkuri","बिस्तारै"],["すぐ","sugu","तुरुन्तै"],["また","mata","फेरि"],["あとで","atode","पछि"],["もう すこし","mou sukoshi","अझै अलिकति"],["もう 〜","mou ~","~ अझै / अरू ~"],["さあ","saa","ल (सुरु गरौँ)"],["あれ？","are?","अरे?"],["しんごうを みぎへ まがって ください","shingou o migi e magatte kudasai","ट्राफिक बत्तीबाट दायाँ मोड्नुहोस्"],["これで おねがいします","kore de onegaishimasu","यसैबाट दिनुहोला"],["おつり","otsuri","फिर्ता पैसा / खुद्रा"],["日本橋","Nipponbashi","निप्पोनबासी (ओसाकाको क्षेत्र)"],["みんなの インタビュー / みどり町","Minna no Intabyuu / Midorimachi","काल्पनिक कार्यक्रम / सहर"]
+]]
+];
+
+function show1115(filter=""){
+ const output=document.getElementById("list1115");
+ output.innerHTML="";
+ words1115.forEach(([lesson,words])=>{
+  const matches=words.filter(w=>(w[0] + " " + w[2] + " " + w[3]).toLowerCase().includes(filter.toLowerCase()));
+  if(!matches.length)return;
+  const heading=document.createElement("h3");
+  heading.className="v1115-title";
+  heading.textContent=lesson;
+  output.appendChild(heading);
+  matches.forEach(w=>{
+   const card=document.createElement("div");
+   card.className="v1115-card";
+   const jp=document.createElement("b");
+   jp.textContent=w[0];
+   const line=document.createElement("p");
+   line.textContent=w[0]+" - "+getEnglish(w[0])+" - "+w[2];
+   line.style.cssText="font-weight:600;line-height:1.8;color:#183b70;";
+   card.appendChild(line);
+   output.appendChild(card);
+  });
+ });
+}
+document.getElementById("search1115").addEventListener("input",e=>show1115(e.target.value));
+show1115();
+document.querySelectorAll("#lesson-menu button").forEach((button,index)=>{
+ if(index>=10 && index<=14){
+  button.onclick=()=>{
+   document.getElementById("vocab1115").scrollIntoView({behavior:"smooth"});
+  };
+ }
+});
+ </script>
+  
+</body>
+</html>
