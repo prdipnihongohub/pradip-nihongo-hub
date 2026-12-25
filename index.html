@@ -1671,118 +1671,216 @@ document.querySelectorAll('#lesson-menu button').forEach(button => {
 });
   </script>
   |
-<section id="nihongo-quiz" style="max-width:850px;margin:25px auto;padding:20px;background:#f4f7ff;border-radius:15px;">
-  <h2 style="text-align:center;color:#243b70;">🇯🇵 जापानी अभ्यास परीक्षा</h2>
-  <p style="text-align:center;">सही नेपाली अर्थ छान्नुहोस्।</p>
+<section id="nihongo-quiz" style="max-width:900px;margin:25px auto;padding:20px;background:#f4f7ff;border-radius:15px;">
+  <h2 style="text-align:center;color:#243b70;">🇯🇵 N5 Vocabulary Quiz</h2>
+  <p style="text-align:center;">Lesson 1 देखि 25 सम्म आफ्नो अभ्यास गरौँ।</p>
 
-  <div id="quiz-progress" style="text-align:center;margin:15px;font-weight:bold;"></div>
+  <div id="quiz-lessons" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0;"></div>
 
-  <div style="background:white;padding:20px;border-radius:12px;text-align:center;">
-    <h2 id="quiz-word" style="font-size:30px;color:#243b70;">こんにちは</h2>
-    <div id="quiz-options" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;"></div>
-    <p id="quiz-feedback" style="font-weight:bold;margin-top:18px;"></p>
+  <div id="quiz-area" style="display:none;background:white;padding:18px;border-radius:12px;text-align:center;">
+    <h3 id="quiz-title" style="color:#243b70;"></h3>
+    <p id="quiz-progress" style="margin:12px;font-weight:bold;"></p>
+    <h2 id="quiz-word" style="font-size:28px;margin:20px 0;color:#243b70;"></h2>
+
+    <div id="quiz-options" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+
+    <p id="quiz-feedback" style="font-weight:bold;margin:18px 0;"></p>
     <button id="quiz-next" onclick="nextQuizQuestion()" style="display:none;background:#243b70;color:white;border:0;padding:12px 25px;border-radius:8px;">अर्को प्रश्न</button>
-    <div id="quiz-result" style="margin-top:20px;font-size:20px;font-weight:bold;"></div>
-    <button id="quiz-restart" onclick="startNihongoQuiz()" style="display:none;background:#16834a;color:white;border:0;padding:12px 25px;border-radius:8px;">फेरि परीक्षा दिनुहोस्</button>
+
+    <div id="quiz-result" style="margin:20px;font-size:20px;font-weight:bold;"></div>
+
+    <button id="quiz-restart" onclick="startNihongoQuiz(currentQuizLesson)" style="display:none;background:#16834a;color:white;border:0;padding:12px 20px;border-radius:8px;">फेरि परीक्षा दिनुहोस्</button>
+
+    <button id="quiz-back" onclick="backToQuizLessons()" style="display:none;background:#64748b;color:white;border:0;padding:12px 20px;border-radius:8px;">Lesson छान्नुहोस्</button>
   </div>
 </section>
 
 <script>
-const nihongoQuizData = [
-  {q:"こんにちは",a:"नमस्कार",o:["धन्यवाद","नमस्कार","शुभ रात्री","माफ गर्नुहोस्"]},
-  {q:"ありがとう",a:"धन्यवाद",o:["धन्यवाद","पानी","किताब","विद्यालय"]},
-  {q:"みず（水）",a:"पानी",o:["खाना","पानी","घर","किताब"]},
-  {q:"たべます（食べます）",a:"खानु",o:["पिउनु","जानु","खानु","आउनु"]},
-  {q:"のみます（飲みます）",a:"पिउनु",o:["पढ्नु","लेख्नु","पिउनु","हेर्नु"]},
-  {q:"ほん（本）",a:"किताब",o:["किताब","कलम","कुर्सी","झोला"]},
-  {q:"がっこう（学校）",a:"विद्यालय",o:["अस्पताल","विद्यालय","घर","पसल"]},
-  {q:"いきます（行きます）",a:"जानु",o:["आउनु","बस्नु","जानु","खानु"]},
-  {q:"みます（見ます）",a:"हेर्नु",o:["सुन्नु","हेर्नु","लेख्नु","बोल्नु"]},
-  {q:"おやすみなさい",a:"शुभ रात्री",o:["शुभ प्रभात","नमस्कार","शुभ रात्री","धन्यवाद"]}
-];
-
+let currentQuizLesson = 1;
+let quizQuestions = [];
 let quizIndex = 0;
 let quizScore = 0;
 let quizAnswered = false;
 
-function startNihongoQuiz(){
+function getQuizLessonWords(n) {
+  let data = [];
+
+  if (n === 1 && typeof lesson1Data !== "undefined") {
+    data = lesson1Data.map(w => [w[0], w[2]]);
+  }
+  else if (n === 2 && typeof lesson2Words !== "undefined") {
+    data = lesson2Words.map(w => [w[0], w[2]]);
+  }
+  else if (n === 3 && typeof lesson3Words !== "undefined") {
+    data = lesson3Words.map(w => [w[0], w[2]]);
+  }
+  else if (n === 4 && typeof lesson4Words !== "undefined") {
+    data = lesson4Words.map(w => [w[0], w[2]]);
+  }
+  else if (n === 5 && typeof lesson5Words !== "undefined") {
+    data = lesson5Words.map(w => [w[0], w[2]]);
+  }
+  else if (n >= 6 && n <= 10 && typeof vocabulary610 !== "undefined") {
+    data = (vocabulary610[n] || []).map(w => [w[0], w[3]]);
+  }
+  else if (n >= 11 && n <= 15 && typeof words1115 !== "undefined") {
+    const lesson = words1115.find(x => x[0] === "Lesson " + n);
+    data = lesson ? lesson[1].map(w => [w[0], w[2]]) : [];
+  }
+  else if (n >= 16 && n <= 20 && typeof lesson1620Data !== "undefined") {
+    data = (lesson1620Data[n] || []).map(w => [w[0], w[2]]);
+  }
+  else if (n >= 21 && n <= 25 && typeof lesson2125Data !== "undefined") {
+    data = (lesson2125Data[n] || []).map(w => [w[0], w[2]]);
+  }
+
+  return data.filter(w => w[0] && w[1]);
+}
+
+const quizMenu = document.getElementById("quiz-lessons");
+
+for (let i = 1; i <= 25; i++) {
+  const btn = document.createElement("button");
+  btn.textContent = "Lesson " + i;
+  btn.style.cssText = "padding:12px 3px;border:0;border-radius:8px;background:#243b70;color:white;font-weight:bold;";
+  btn.onclick = () => startNihongoQuiz(i);
+  quizMenu.appendChild(btn);
+}
+
+function startNihongoQuiz(n) {
+  currentQuizLesson = n;
+  const words = getQuizLessonWords(n);
+
+  if (!words.length) {
+    alert("Lesson " + n + " को Vocabulary भेटिएन।");
+    return;
+  }
+
+  quizQuestions = words.map(w => ({
+    q: w[0],
+    a: w[1]
+  }));
+
   quizIndex = 0;
   quizScore = 0;
   quizAnswered = false;
+
+  document.getElementById("quiz-area").style.display = "block";
+  document.getElementById("quiz-title").textContent = "📘 Lesson " + n + " Quiz";
   document.getElementById("quiz-result").textContent = "";
   document.getElementById("quiz-restart").style.display = "none";
+  document.getElementById("quiz-back").style.display = "none";
+
   showNihongoQuestion();
+  document.getElementById("quiz-area").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
-function showNihongoQuestion(){
+function showNihongoQuestion() {
   quizAnswered = false;
-  const q = nihongoQuizData[quizIndex];
+
+  const q = quizQuestions[quizIndex];
+
   document.getElementById("quiz-progress").textContent =
-    "प्रश्न " + (quizIndex+1) + " / " + nihongoQuizData.length;
+    "प्रश्न " + (quizIndex + 1) + " / " + quizQuestions.length;
+
   document.getElementById("quiz-word").textContent = q.q;
   document.getElementById("quiz-feedback").textContent = "";
   document.getElementById("quiz-next").style.display = "none";
 
-  const options = [...q.o].sort(() => Math.random() - 0.5);
+  const allAnswers = quizQuestions
+    .map(x => x.a)
+    .filter(x => x !== q.a);
+
+  const wrongAnswers = [...new Set(allAnswers)]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3);
+
+  const options = [q.a, ...wrongAnswers]
+    .sort(() => Math.random() - 0.5);
+
   const area = document.getElementById("quiz-options");
   area.innerHTML = "";
 
   options.forEach(option => {
     const btn = document.createElement("button");
     btn.textContent = option;
-    btn.style.cssText = "padding:15px 8px;border:1px solid #9aa9c7;border-radius:9px;background:white;font-size:16px;cursor:pointer;";
-    btn.onclick = () => checkNihongoAnswer(option, btn);
+    btn.style.cssText = "padding:15px 7px;border:1px solid #9aa9c7;border-radius:9px;background:white;font-size:16px;";
+    btn.onclick = () => checkNihongoAnswer(option);
     area.appendChild(btn);
   });
 }
 
-function checkNihongoAnswer(answer, button){
-  if(quizAnswered) return;
+function checkNihongoAnswer(answer) {
+  if (quizAnswered) return;
   quizAnswered = true;
 
-  const q = nihongoQuizData[quizIndex];
+  const q = quizQuestions[quizIndex];
   const buttons = document.querySelectorAll("#quiz-options button");
 
   buttons.forEach(btn => {
     btn.disabled = true;
-    if(btn.textContent === q.a){
+
+    if (btn.textContent === q.a) {
       btn.style.background = "#c8f2d5";
       btn.style.borderColor = "#16834a";
+    } else if (btn.textContent === answer) {
+      btn.style.background = "#ffd6d6";
     }
   });
 
-  if(answer === q.a){
+  const feedback = document.getElementById("quiz-feedback");
+
+  if (answer === q.a) {
     quizScore++;
-    document.getElementById("quiz-feedback").textContent = "✅ सही उत्तर!";
-    document.getElementById("quiz-feedback").style.color = "green";
-  }else{
-    document.getElementById("quiz-feedback").textContent = "❌ गलत उत्तर! सही उत्तर: " + q.a;
-    document.getElementById("quiz-feedback").style.color = "red";
+    feedback.textContent = "✅ सही उत्तर!";
+    feedback.style.color = "green";
+  } else {
+    feedback.textContent = "❌ गलत! सही उत्तर: " + q.a;
+    feedback.style.color = "red";
   }
 
   document.getElementById("quiz-next").style.display = "inline-block";
   document.getElementById("quiz-next").textContent =
-    quizIndex === nihongoQuizData.length-1 ? "नतिजा हेर्नुहोस्" : "अर्को प्रश्न";
+    quizIndex === quizQuestions.length - 1
+      ? "नतिजा हेर्नुहोस्"
+      : "अर्को प्रश्न";
 }
 
-function nextQuizQuestion(){
+function nextQuizQuestion() {
   quizIndex++;
-  if(quizIndex < nihongoQuizData.length){
+
+  if (quizIndex < quizQuestions.length) {
     showNihongoQuestion();
-  }else{
-    document.getElementById("quiz-word").textContent = "परीक्षा समाप्त भयो!";
-    document.getElementById("quiz-options").innerHTML = "";
-    document.getElementById("quiz-feedback").textContent = "";
-    document.getElementById("quiz-progress").textContent = "तपाईंको नतिजा";
-    document.getElementById("quiz-next").style.display = "none";
-    document.getElementById("quiz-result").textContent =
-      "१० मध्ये " + quizScore + " सही उत्तर!";
-    document.getElementById("quiz-restart").style.display = "inline-block";
+  } else {
+    showQuizResult();
   }
 }
 
-startNihongoQuiz();
-    </script>
+function showQuizResult() {
+  document.getElementById("quiz-word").textContent = "🎉 परीक्षा समाप्त!";
+  document.getElementById("quiz-options").innerHTML = "";
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("quiz-progress").textContent = "तपाईंको नतिजा";
+
+  document.getElementById("quiz-next").style.display = "none";
+
+  document.getElementById("quiz-result").textContent =
+    quizQuestions.length + " मध्ये " + quizScore + " सही उत्तर!";
+
+  document.getElementById("quiz-restart").style.display = "inline-block";
+  document.getElementById("quiz-back").style.display = "inline-block";
+}
+
+function backToQuizLessons() {
+  document.getElementById("quiz-area").style.display = "none";
+  document.getElementById("quiz-lessons").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+      </script>
   
 </body>
 </html>
