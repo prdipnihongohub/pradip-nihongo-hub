@@ -2072,20 +2072,8 @@ function checkAnswer(answer){
     currentIndex===currentQuestions.length-1
       ? "नतिजा हेर्नुहोस्"
       : "अर्को प्रश्न";
-}function showQuestion(){
-  answered=false;
 
-  const q=currentQuestions[currentIndex];
-
-  document.getElementById("n5-question-progress").textContent=
-    "प्रश्न "+(currentIndex+1)+" / "+currentQuestions.length;
-  function checkAnswer(answer){
-  if(answered)return;
-  answered=true;
-
-  const q=currentQuestions[currentIndex];
-/* Dashboard */
-
+}
 function showQuestion(){
   answered=false;
 
