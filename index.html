@@ -2796,6 +2796,69 @@ window.jftN5.push(
 ["走","はしる","run","दौडनु","まいあさ はしります。","हरेक बिहान दौडन्छु।"]
 );
  </script>
+
+<script>
+let jftCurrentLevel = "N5";
+
+function showJFTKanji(level) {
+  jftCurrentLevel = level;
+  searchJFTKanji();
+}
+
+function searchJFTKanji() {
+  const box = document.getElementById("jft-kanji-list");
+  const search = document.getElementById("jft-kanji-search");
+  if (!box || !search) return;
+
+  const data = jftCurrentLevel === "N5"
+    ? (window.jftN5 || [])
+    : (window.jftN4 || []);
+
+  const word = search.value.trim().toLowerCase();
+
+  const filtered = data.filter(item =>
+    item.join(" ").toLowerCase().includes(word)
+  );
+
+  box.innerHTML = "";
+
+  if (filtered.length === 0) {
+    box.innerHTML = "<p>Kanji भेटिएन।</p>";
+    return;
+  }
+
+  filtered.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:white;padding:14px;margin:10px 0;border-radius:10px;border:1px solid #ddd;";
+
+    const heading = document.createElement("h2");
+    heading.textContent = (index + 1) + ". " + item[0];
+    heading.style.cssText = "font-size:30px;color:#243b70;margin:0 0 8px;";
+
+    const reading = document.createElement("p");
+    reading.textContent = "読み方: " + item[1];
+
+    const english = document.createElement("p");
+    english.textContent = "English: " + item[2];
+
+    const nepali = document.createElement("p");
+    nepali.textContent = "नेपाली: " + item[3];
+    nepali.style.color = "green";
+
+    const example = document.createElement("p");
+    example.textContent = "उदाहरण: " + item[4];
+
+    const meaning = document.createElement("p");
+    meaning.textContent = "अर्थ: " + item[5];
+
+    card.append(heading, reading, english, nepali, example, meaning);
+    box.appendChild(card);
+  });
+}
+
+showJFTKanji("N5");
+</script>
   
 </body>
 </html>
