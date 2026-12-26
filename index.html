@@ -2264,6 +2264,364 @@ updateDashboard();
 
 })();
 </script>
+|
+<!-- PRADIP NIHONGO HUB - N5 KANJI -->
+<section id="pk-n5-kanji" style="padding:20px;background:#f3f6fc;color:#202b40;">
+<style>
+#pk-n5-kanji *{box-sizing:border-box}
+#pk-n5-kanji h2,#pk-n5-kanji h3{color:#243b70}
+#pk-n5-kanji .pk-lessons{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}
+#pk-n5-kanji button{border:0;border-radius:7px;padding:11px 5px;background:#243b70;color:white;cursor:pointer}
+#pk-n5-kanji button.pk-active{background:#e49a25;color:#17233b}
+#pk-n5-kanji input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin:10px 0}
+#pk-n5-kanji .pk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#pk-n5-kanji .pk-card{background:white;padding:15px;border-radius:10px;box-shadow:0 2px 7px #0001}
+#pk-n5-kanji .pk-kanji{font-size:45px;font-weight:bold;color:#243b70}
+#pk-n5-kanji .pk-reading{font-size:19px;color:#16804b;margin:7px 0}
+#pk-n5-kanji .pk-example{background:#f0f3f9;padding:9px;border-radius:7px;margin-top:9px}
+#pk-n5-kanji .pk-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pk-n5-kanji .pk-options button{background:#e7edf8;color:#243b70;font-size:19px}
+@media(max-width:450px){#pk-n5-kanji .pk-lessons{grid-template-columns:repeat(4,1fr)}}
+</style>
 
+<h2 style="text-align:center">漢字 N5 – N5 Kanji</h2>
+<p style="text-align:center">हिरागाना • English • नेपाली</p>
+<input id="pk-search" placeholder="Kanji, Hiragana, English वा नेपाली खोज्नुहोस्">
+
+<div class="pk-lessons" id="pk-lesson-buttons"></div>
+<h3 id="pk-heading">Lesson 1 – Kanji</h3>
+<div class="pk-cards" id="pk-cards"></div>
+
+<div id="pk-quiz" style="display:none;background:white;padding:16px;border-radius:10px;margin-top:20px">
+<h3 id="pk-quiz-title"></h3>
+<p id="pk-question"></p>
+<div class="pk-options" id="pk-options"></div>
+<p id="pk-feedback"></p>
+<button id="pk-next" style="display:none">अर्को प्रश्न</button>
+<p id="pk-result"></p>
+<button id="pk-close">फर्कनुहोस्</button>
+</div>
+<div style="margin-top:20px;text-align:center">
+<button id="pk-start">📝 यो Lesson को Quiz</button>
+</div>
+
+<script>
+(function(){
+const data = [
+[
+["日","ひ・にち","day / sun","दिन / घाम","日本","にほん","Japan","जापान"],
+["一","いち・ひとつ","one","एक","一つ","ひとつ","one thing","एउटा"],
+["国","くに・こく","country","देश","外国","がいこく","foreign country","विदेश"],
+["人","ひと・じん","person","मानिस","日本人","にほんじん","Japanese person","जापानी व्यक्ति"],
+["年","とし・ねん","year","वर्ष","今年","ことし","this year","यो वर्ष"],
+["大","おおきい・だい","big","ठूलो","大学","だいがく","university","विश्वविद्यालय"]
+],
+[
+["十","じゅう・とお","ten","दश","十日","とおか","tenth day","दश गते"],
+["二","に・ふたつ","two","दुई","二つ","ふたつ","two things","दुईवटा"],
+["本","ほん・もと","book / origin","किताब / मूल","本","ほん","book","किताब"],
+["中","なか・ちゅう","inside / middle","भित्र / बीच","中","なか","inside","भित्र"],
+["長","ながい・ちょう","long","लामो","長い","ながい","long","लामो"],
+["出","でる・だす","go out","निस्कनु","出口","でぐち","exit","निस्कने बाटो"]
+],
+[
+["三","さん・みっつ","three","तीन","三つ","みっつ","three things","तीनवटा"],
+["時","とき・じ","time / hour","समय / घण्टा","三時","さんじ","three o'clock","तीन बजे"],
+["行","いく・こう","go","जानु","行く","いく","to go","जानु"],
+["見","みる・みえる","see","हेर्नु","見る","みる","to see","हेर्नु"],
+["月","つき・げつ","moon / month","चन्द्रमा / महिना","月曜日","げつようび","Monday","सोमबार"],
+["分","ふん・わかる","minute / understand","मिनेट / बुझ्नु","五分","ごふん","five minutes","पाँच मिनेट"]
+],
+[
+["後","あと・うしろ","after / behind","पछि / पछाडि","午後","ごご","afternoon","दिउँसो"],
+["前","まえ","before / front","अघि / अगाडि","午前","ごぜん","morning","बिहान"],
+["生","せい・いきる","life / birth","जीवन / जन्म","学生","がくせい","student","विद्यार्थी"],
+["五","ご・いつつ","five","पाँच","五つ","いつつ","five things","पाँचवटा"],
+["間","あいだ・かん","between / interval","बीच / अन्तराल","時間","じかん","time","समय"],
+["上","うえ・じょう","above / up","माथि","上","うえ","above","माथि"]
+],
+[
+["東","ひがし・とう","east","पूर्व","東京","とうきょう","Tokyo","टोकियो"],
+["四","よん・よっつ","four","चार","四つ","よっつ","four things","चारवटा"],
+["今","いま・こん","now","अहिले","今日","きょう","today","आज"],
+["金","かね・きん","money / gold","पैसा / सुन","お金","おかね","money","पैसा"],
+["九","きゅう・ここのつ","nine","नौ","九つ","ここのつ","nine things","नौवटा"],
+["入","はいる・いる","enter","भित्र पस्नु","入口","いりぐち","entrance","प्रवेशद्वार"]
+],
+[
+["学","まなぶ・がく","study","अध्ययन","学校","がっこう","school","विद्यालय"],
+["高","たかい・こう","high / expensive","अग्लो / महँगो","高い","たかい","high","अग्लो"],
+["円","えん・まるい","yen / circle","येन / गोलो","百円","ひゃくえん","100 yen","१०० येन"],
+["子","こ","child","बच्चा","子ども","こども","child","बच्चा"],
+["外","そと・がい","outside","बाहिर","外国","がいこく","foreign country","विदेश"],
+["八","はち・やっつ","eight","आठ","八つ","やっつ","eight things","आठवटा"]
+],
+[
+["六","ろく・むっつ","six","छ","六つ","むっつ","six things","छवटा"],
+["下","した・か","below / down","तल","下","した","below","तल"],
+["来","くる・らい","come","आउनु","来る","くる","to come","आउनु"],
+["気","き","spirit / feeling","मन / भावना","元気","げんき","healthy / energetic","सन्चो / फुर्तिलो"],
+["小","ちいさい・しょう","small","सानो","小さい","ちいさい","small","सानो"],
+["七","なな・なのか","seven","सात","七つ","ななつ","seven things","सातवटा"]
+],
+[
+["山","やま・さん","mountain","पहाड","山","やま","mountain","पहाड"],
+["話","はなす・はなし","speak / talk","बोल्नु / कुरा","電話","でんわ","telephone","टेलिफोन"],
+["女","おんな・じょ","woman","महिला","女の人","おんなのひと","woman","महिला"],
+["北","きた・ほく","north","उत्तर","北","きた","north","उत्तर"],
+["午","ご","noon","मध्यान्ह","午後","ごご","afternoon","दिउँसो"],
+["百","ひゃく","hundred","एक सय","百円","ひゃくえん","100 yen","१०० येन"]
+],
+[
+["書","かく・しょ","write","लेख्नु","書く","かく","to write","लेख्नु"],
+["先","さき・せん","ahead / previous","अघि","先生","せんせい","teacher","शिक्षक"],
+["名","な・めい","name","नाम","名前","なまえ","name","नाम"],
+["川","かわ・せん","river","नदी","川","かわ","river","नदी"],
+["千","せん","thousand","एक हजार","千円","せんえん","1000 yen","१००० येन"],
+["水","みず・すい","water","पानी","水","みず","water","पानी"]
+],
+[
+["半","はん","half","आधा","半分","はんぶん","half","आधा"],
+["男","おとこ・だん","man","पुरुष","男の人","おとこのひと","man","पुरुष"],
+["西","にし・せい","west","पश्चिम","西","にし","west","पश्चिम"],
+["電","でん","electricity","बिजुली","電車","でんしゃ","train","रेल"],
+["校","こう","school","विद्यालय","学校","がっこう","school","विद्यालय"],
+["語","ご・かたる","language / word","भाषा / शब्द","日本語","にほんご","Japanese language","जापानी भाषा"]
+],
+[
+["土","つち・ど","earth / soil","माटो / जमिन","土曜日","どようび","Saturday","शनिबार"],
+["木","き・もく","tree / wood","रुख / काठ","木","き","tree","रुख"],
+["聞","きく・ぶん","hear / listen","सुन्नु","聞く","きく","to listen","सुन्नु"],
+["食","たべる・しょく","eat / food","खानु / खाना","食べる","たべる","to eat","खानु"],
+["車","くるま・しゃ","car / vehicle","गाडी","車","くるま","car","गाडी"],
+["何","なに・なん","what","के","何","なに","what","के"]
+],
+[
+["南","みなみ・なん","south","दक्षिण","南","みなみ","south","दक्षिण"],
+["万","まん","ten thousand","दश हजार","一万円","いちまんえん","10,000 yen","१०,००० येन"],
+["毎","まい","every","हरेक","毎日","まいにち","every day","हरेक दिन"],
+["白","しろ・しろい","white","सेतो","白い","しろい","white","सेतो"],
+["天","てん","heaven / sky","आकाश","天気","てんき","weather","मौसम"],
+["母","はは・ぼ","mother","आमा","母","はは","mother","आमा"]
+],
+[
+["火","ひ・か","fire","आगो","火曜日","かようび","Tuesday","मंगलबार"],
+["右","みぎ","right","दायाँ","右","みぎ","right","दायाँ"],
+["読","よむ・どく","read","पढ्नु","読む","よむ","to read","पढ्नु"],
+["友","とも・ゆう","friend","साथी","友だち","ともだち","friend","साथी"],
+["左","ひだり","left","बायाँ","左","ひだり","left","बायाँ"],
+["休","やすむ・きゅう","rest","आराम गर्नु","休む","やすむ","to rest","आराम गर्नु"]
+],
+[
+["父","ちち・ふ","father","बुबा","父","ちち","father","बुबा"],
+["雨","あめ・う","rain","वर्षा / पानी","雨","あめ","rain","वर्षा"],
+["魚","さかな・ぎょ","fish","माछा","魚","さかな","fish","माछा"],
+["花","はな・か","flower","फूल","花","はな","flower","फूल"],
+["耳","みみ","ear","कान","耳","みみ","ear","कान"],
+["目","め・もく","eye","आँखा","目","め","eye","आँखा"]
+],
+[
+["口","くち・こう","mouth","मुख","入口","いりぐち","entrance","प्रवेशद्वार"],
+["手","て・しゅ","hand","हात","手","て","hand","हात"],
+["足","あし・そく","foot / leg","खुट्टा","足","あし","foot","खुट्टा"],
+["力","ちから・りょく","power / strength","शक्ति / बल","力","ちから","strength","बल"],
+["石","いし・せき","stone","ढुङ्गा","石","いし","stone","ढुङ्गा"],
+["竹","たけ・ちく","bamboo","बाँस","竹","たけ","bamboo","बाँस"]
+],
+[
+["糸","いと・し","thread","धागो","糸","いと","thread","धागो"],
+["貝","かい","shellfish / shell","शंखे किरा / खोल","貝","かい","shellfish","शंखे किरा"],
+["王","おう","king","राजा","王","おう","king","राजा"],
+["玉","たま・ぎょく","ball / jewel","गोला / रत्न","玉","たま","ball","गोला"],
+["音","おと・おん","sound","आवाज","音","おと","sound","आवाज"],
+["気","き","spirit / feeling","मन / भावना","天気","てんき","weather","मौसम"]
+],
+[
+["春","はる・しゅん","spring","वसन्त","春","はる","spring","वसन्त"],
+["夏","なつ・か","summer","गर्मी","夏","なつ","summer","गर्मी"],
+["秋","あき・しゅう","autumn","शरद ऋतु","秋","あき","autumn","शरद ऋतु"],
+["冬","ふゆ・とう","winter","जाडो","冬","ふゆ","winter","जाडो"],
+["朝","あさ・ちょう","morning","बिहान","朝","あさ","morning","बिहान"],
+["昼","ひる","daytime / noon","दिन / दिउँसो","昼","ひる","daytime","दिन"]
+],
+[
+["夜","よる・や","night","रात","夜","よる","night","रात"],
+["夕","ゆう","evening","साँझ","夕方","ゆうがた","evening","साँझ"],
+["新","あたらしい・しん","new","नयाँ","新しい","あたらしい","new","नयाँ"],
+["古","ふるい・こ","old","पुरानो","古い","ふるい","old","पुरानो"],
+["安","やすい・あん","cheap / safe","सस्तो / सुरक्षित","安い","やすい","cheap","सस्तो"],
+["多","おおい・た","many","धेरै","多い","おおい","many","धेरै"]
+],
+[
+["少","すくない・しょう","few / little","थोरै","少ない","すくない","few","थोरै"],
+["明","あかるい・めい","bright","उज्यालो","明るい","あかるい","bright","उज्यालो"],
+["早","はやい・そう","early / fast","चाँडो","早い","はやい","early","चाँडो"],
+["近","ちかい・きん","near","नजिक","近い","ちかい","near","नजिक"],
+["道","みち・どう","road / way","बाटो","道","みち","road","बाटो"],
+["店","みせ・てん","shop","पसल","店","みせ","shop","पसल"]
+],
+[
+["駅","えき","station","स्टेसन","駅","えき","station","स्टेसन"],
+["社","しゃ","company / shrine","कम्पनी / मन्दिर","会社","かいしゃ","company","कम्पनी"],
+["会","あう・かい","meet","भेट्नु","会社","かいしゃ","company","कम्पनी"],
+["買","かう","buy","किन्नु","買う","かう","to buy","किन्नु"],
+["売","うる・ばい","sell","बेच्नु","売る","うる","to sell","बेच्नु"],
+["立","たつ・りつ","stand","उभिनु","立つ","たつ","to stand","उभिनु"]
+],
+[
+["言","いう・げん","say / word","भन्नु / शब्द","言う","いう","to say","भन्नु"],
+["思","おもう・し","think","सोच्नु","思う","おもう","to think","सोच्नु"],
+["知","しる・ち","know","जान्नु","知る","しる","to know","जान्नु"],
+["作","つくる・さく","make","बनाउनु","作る","つくる","to make","बनाउनु"],
+["使","つかう・し","use","प्रयोग गर्नु","使う","つかう","to use","प्रयोग गर्नु"],
+["待","まつ・たい","wait","पर्खनु","待つ","まつ","to wait","पर्खनु"]
+],
+[
+["開","あける・ひらく","open","खोल्नु","開ける","あける","to open","खोल्नु"],
+["閉","しめる・とじる","close","बन्द गर्नु","閉める","しめる","to close","बन्द गर्नु"],
+["立","たつ","stand","उभिनु","立つ","たつ","to stand","उभिनु"],
+["歩","あるく・ほ","walk","हिँड्नु","歩く","あるく","to walk","हिँड्नु"],
+["走","はしる・そう","run","दौडनु","走る","はしる","to run","दौडनु"],
+["乗","のる・じょう","ride / get on","चढ्नु","乗る","のる","to ride","चढ्नु"]
+],
+[
+["降","おりる・ふる","get off / fall","ओर्लनु / झर्नु","降りる","おりる","to get off","ओर्लनु"],
+["入","はいる","enter","पस्नु","入る","はいる","to enter","पस्नु"],
+["出","でる","go out","निस्कनु","出る","でる","to go out","निस्कनु"],
+["住","すむ・じゅう","live / reside","बस्नु","住む","すむ","to live","बस्नु"],
+["町","まち・ちょう","town","सहर / बजार","町","まち","town","बजार"],
+["村","むら・そん","village","गाउँ","村","むら","village","गाउँ"]
+],
+[
+["空","そら・から","sky / empty","आकाश / खाली","空","そら","sky","आकाश"],
+["海","うみ・かい","sea","समुद्र","海","うみ","sea","समुद्र"],
+["花","はな","flower","फूल","花","はな","flower","फूल"],
+["林","はやし・りん","woods","सानो जङ्गल","林","はやし","woods","सानो जङ्गल"],
+["森","もり・しん","forest","वन","森","もり","forest","वन"],
+["犬","いぬ","dog","कुकुर","犬","いぬ","dog","कुकुर"]
+]
+];
+
+let current=0, questions=[], qIndex=0, score=0, answered=false;
+const root=document.getElementById("pk-n5-kanji");
+const $=id=>document.getElementById(id);
+
+function render(items){
+ $("pk-cards").innerHTML=items.map(w=>`
+ <div class="pk-card">
+ <div class="pk-kanji">${w[0]}</div>
+ <div class="pk-reading">ひらがな: ${w[1]}</div>
+ <p><b>English:</b> ${w[2]}</p>
+ <p><b>नेपाली:</b> ${w[3]}</p>
+ <div class="pk-example"><b>उदाहरण:</b><br>
+ ${w[4]}（${w[5]}）<br>
+ English: ${w[6]}<br>
+ नेपाली: ${w[7]}</div>
+ </div>`).join("");
+}
+
+function showLesson(n){
+ current=n-1;
+ $("pk-quiz").style.display="none";
+ $("pk-start").style.display="inline-block";
+ $("pk-search").value="";
+ $("pk-heading").textContent="Lesson "+n+" – Kanji";
+ root.querySelectorAll(".pk-lessons button").forEach((b,i)=>b.classList.toggle("pk-active",i===current));
+ render(data[current]);
+}
+
+data.forEach((lesson,i)=>{
+ const b=document.createElement("button");
+ b.textContent="Lesson "+(i+1);
+ b.onclick=()=>showLesson(i+1);
+ $("pk-lesson-buttons").appendChild(b);
+});
+
+$("pk-search").addEventListener("input",function(){
+ const term=this.value.trim().toLowerCase();
+ if(!term){showLesson(current+1);return;}
+ $("pk-heading").textContent="खोजको नतिजा";
+ root.querySelectorAll(".pk-lessons button").forEach(b=>b.classList.remove("pk-active"));
+ render(data.flat().filter(w=>w.join(" ").toLowerCase().includes(term)));
+});
+
+function startQuiz(){
+ questions=[...data[current]].sort(()=>Math.random()-.5);
+ qIndex=0;score=0;
+ $("pk-quiz").style.display="block";
+ $("pk-start").style.display="none";
+ $("pk-quiz-title").textContent="Lesson "+(current+1)+" Quiz";
+ $("pk-result").textContent="";
+ showQuestion();
+ $("pk-quiz").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion(){
+ answered=false;
+ const q=questions[qIndex];
+ $("pk-question").textContent="प्रश्न "+(qIndex+1)+"/"+questions.length+" : "+q[3]+" अर्थ भएको Kanji कुन हो?";
+ $("pk-feedback").textContent="";
+ $("pk-next").style.display="none";
+ const opts=[q[0]];
+ const all=data.flat();
+ while(opts.length<4){
+ const candidate=all[Math.floor(Math.random()*all.length)][0];
+ if(!opts.includes(candidate))opts.push(candidate);
+ }
+ opts.sort(()=>Math.random()-.5);
+ $("pk-options").innerHTML="";
+ opts.forEach(option=>{
+ const b=document.createElement("button");
+ b.textContent=option;
+ b.onclick=()=>checkAnswer(option);
+ $("pk-options").appendChild(b);
+ });
+}
+
+function checkAnswer(answer){
+ if(answered)return;
+ answered=true;
+ const correct=questions[qIndex][0];
+ root.querySelectorAll("#pk-options button").forEach(b=>{
+ b.disabled=true;
+ if(b.textContent===correct)b.style.background="#bde8c9";
+ });
+ if(answer===correct){
+ score++;
+ $("pk-feedback").textContent="सही उत्तर!";
+ $("pk-feedback").style.color="green";
+ }else{
+ $("pk-feedback").textContent="गलत। सही उत्तर: "+correct;
+ $("pk-feedback").style.color="red";
+ }
+ $("pk-next").style.display="inline-block";
+ $("pk-next").textContent=qIndex===questions.length-1?"नतिजा हेर्नुहोस्":"अर्को प्रश्न";
+}
+
+function nextQuestion(){
+ qIndex++;
+ if(qIndex<questions.length){showQuestion();return;}
+ $("pk-question").textContent="Quiz समाप्त भयो!";
+ $("pk-options").innerHTML="";
+ $("pk-feedback").textContent="";
+ $("pk-next").style.display="none";
+ $("pk-result").textContent="तिम्रो नतिजा: "+score+" / "+questions.length+" ("+Math.round(score/questions.length*100)+"%)";
+}
+
+function closeQuiz(){
+ $("pk-quiz").style.display="none";
+ $("pk-start").style.display="inline-block";
+}
+
+$("pk-start").addEventListener("click",startQuiz);
+$("pk-next").addEventListener("click",nextQuestion);
+$("pk-close").addEventListener("click",closeQuiz);
+
+showLesson(1);
+})();
+</script>
+</section>
+<!-- END N5 KANJI SECTION -->
+  
 </body>
 </html>
